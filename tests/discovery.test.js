@@ -9,8 +9,8 @@ test('related activities prefer actual shared topic and omit the current page',(
 });
 test('discovery renders visible multilingual methods and escaped link labels',()=>{
  for(const lang of ['en','ko','ja','es']){
-  const html=discovery('spin',lang,[{slug:'name-picker',title:['<script>','<script>','<script>','<script>']}],()=>'/safe/');
+  const html=discovery('spin',lang,[{slug:'class-list-picker',title:['<script>','<script>','<script>','<script>']}],()=>'/safe/');
   assert.ok(html.includes('&lt;script>')); assert.ok(!html.includes('<script>'));
-  assert.equal((html.match(/<details>/g)||[]).length,2);
+  assert.equal((html.match(/<details>/g)||[]).length,3);
  }
 });

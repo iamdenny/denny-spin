@@ -198,6 +198,39 @@ export const presets = {
         "当たった人を除いて順番を決めます。",
         "Organiza turnos sin repetir ganadores.",
       ],
+      {
+        count: 24,
+        guide: [
+          "Paste your class list, one student per line, and spin to choose who presents. Use “Remove winner” after each turn so the next spin picks someone new and everyone gets a turn without repeats. If two students share a name, add their class numbers to tell them apart (for example, Alex 3 and Alex 17); entering the same name twice makes that name twice as likely in a single spin.",
+          "학급 명단을 한 줄에 한 명씩 입력하고 룰렛을 돌려 발표자를 뽑으세요. 뽑힌 학생은 ‘당첨 항목 제외’로 빼고 다음 발표자를 뽑으면 중복 없이 차례가 골고루 돌아갑니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 같은 이름을 그대로 두 번 넣으면 단일 추첨에서 뽑힐 확률이 두 배가 됩니다.",
+          "学級名簿を1行に1名ずつ入力し、ルーレットで発表者を選びます。当たった生徒は「当選項目を除く」で外してから次を選ぶと、重複なく順番が回ります。同姓同名の生徒は出席番号を付けて区別してください（例：田中 3番、田中 17番）。同じ名前を2回入れると、通常の抽選で当たる確率が2倍になります。",
+          "Pega la lista de clase, un estudiante por línea, y gira para elegir quién presenta. Usa «Quitar opción elegida» tras cada turno para que el siguiente giro elija a otra persona sin repeticiones. Si dos estudiantes se llaman igual, añade su número de lista para distinguirlos (por ejemplo, Alex 3 y Alex 17); escribir el mismo nombre dos veces duplica su probabilidad en un giro individual.",
+        ],
+      },
+    ),
+    P(
+      "class-list-picker",
+      [
+        "Class list name picker",
+        "학급 명단 뽑기",
+        "学級名簿抽選",
+        "Selector de la lista de clase",
+      ],
+      [
+        "Paste your class roster and pick students fairly, one or several at a time.",
+        "학급 명단을 붙여넣고 학생을 한 명 또는 여러 명 공평하게 뽑아요.",
+        "学級名簿を貼り付けて、生徒を1名または複数名公平に選びます。",
+        "Pega la lista de clase y elige estudiantes al azar, uno o varios a la vez.",
+      ],
+      {
+        count: 24,
+        guide: [
+          "Paste your class roster, one student per line. Spin the wheel to pick one student, or set the number of winners to draw several students at once. To leave picked students out of the next draw, use “Remove winner” or delete them from the list and save. If two students share a name, add their class numbers (for example, Alex 3 and Alex 17): the same name entered twice is twice as likely in a single spin and counts only once in a batch draw. The roster is processed only in this browser; a share link contains the names you entered, so share it only when that is acceptable.",
+          "학급 명단을 한 줄에 한 명씩 붙여넣으세요. 룰렛으로 한 명을 뽑거나, 추첨 인원을 정해 여러 명을 한 번에 뽑을 수 있습니다. 뽑힌 학생을 다음 추첨에서 빼려면 ‘당첨 항목 제외’를 누르거나 명단에서 지우고 저장하세요. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 같은 이름을 그대로 두 번 넣으면 단일 추첨에서는 뽑힐 확률이 두 배가 되고, 여러 명 추첨에서는 한 번만 뽑힙니다. 명단은 이 브라우저에서만 처리되며, 공유 링크에는 입력한 이름이 포함되므로 공개해도 되는 경우에만 공유하세요.",
+          "学級名簿を1行に1名ずつ貼り付けます。ルーレットで1名を選ぶことも、当選者数を決めて複数名を一度に選ぶこともできます。選ばれた生徒を次の抽選から外すには「当選項目を除く」を使うか、名簿から消して保存してください。同姓同名の生徒は出席番号を付けて区別します（例：田中 3番、田中 17番）。同じ名前を2回入れると通常の抽選では確率が2倍になり、複数抽選では1回だけ選ばれます。名簿はこのブラウザ内でのみ処理され、共有リンクには入力した名前が含まれるため、公開してよい場合にだけ共有してください。",
+          "Pega la lista de clase, un estudiante por línea. Gira la ruleta para elegir a un estudiante o define el número de ganadores para sortear a varios a la vez. Para excluir a quienes ya salieron, usa «Quitar opción elegida» o bórralos de la lista y guarda. Si dos estudiantes se llaman igual, añade su número de lista (por ejemplo, Alex 3 y Alex 17): el mismo nombre escrito dos veces tiene el doble de probabilidad en un giro individual y cuenta una sola vez en el sorteo múltiple. La lista se procesa solo en este navegador; el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando sea aceptable.",
+        ],
+      },
     ),
     P(
       "dinner",
@@ -253,17 +286,74 @@ export const presets = {
     P(
       "presentation-order",
       [
-        "Presentation order",
-        "발표 순서 정하기",
-        "発表順を決める",
-        "Orden de presentaciones",
+        "Presentation order picker",
+        "발표 순서 뽑기",
+        "発表順抽選",
+        "Selector de orden de presentaciones",
       ],
       [
         "Shuffle your list to create a speaking order.",
-        "목록을 섞어 발표 순서를 만들어요.",
-        "リストを混ぜて発表順を作成。",
+        "명단을 섞어 발표 순서를 한 번에 정해요.",
+        "名簿を混ぜて発表順を一度に決めます。",
         "Mezcla la lista para ordenar las intervenciones.",
       ],
+      {
+        count: 24,
+        guide: [
+          "Enter the presenters, one per line. Set the number of winners to the whole class and draw several winners at once: the order they appear in is the presentation order, and you can save it as a CSV or a result card. “Shuffle entries” also works for a quick order. To pick presenters one at a time instead, spin the wheel and remove each winner. If two students share a name, add their class numbers (for example, Alex 3 and Alex 17), because a batch draw picks each identical name only once.",
+          "발표자 명단을 한 줄에 한 명씩 입력하세요. 추첨 인원을 전체 인원수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누르면, 나온 순서가 그대로 발표 순서가 됩니다. 결과는 CSV나 결과 카드로 저장할 수 있습니다. 간단히 정하려면 ‘순서 섞기’를 써도 됩니다. 한 명씩 뽑으려면 룰렛을 돌리고 뽑힌 학생을 제외하세요. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 여러 명 추첨은 같은 이름을 한 번만 뽑기 때문입니다.",
+          "発表者を1行に1名ずつ入力します。当選者数を全員分に設定して複数抽選を行うと、表示された順番がそのまま発表順になります。結果はCSVや結果カードに保存できます。手早く決めるなら「順番をシャッフル」も使えます。1名ずつ選ぶ場合はルーレットを回し、当たった生徒を除いてください。同姓同名の生徒は出席番号を付けて区別します（例：田中 3番、田中 17番）。複数抽選では同じ名前は1回だけ選ばれるためです。",
+          "Introduce a quienes presentan, uno por línea. Define el número de ganadores como toda la clase y sortea varios a la vez: el orden en que aparecen es el orden de presentación, y puedes guardarlo como CSV o imagen de resultado. «Mezclar opciones» también sirve para un orden rápido. Para elegir de uno en uno, gira la ruleta y quita a cada ganador. Si dos estudiantes se llaman igual, añade su número de lista (por ejemplo, Alex 3 y Alex 17), porque el sorteo múltiple elige cada nombre idéntico una sola vez.",
+        ],
+      },
+    ),
+    P(
+      "seat-assignment",
+      [
+        "Random seat assignment",
+        "자리 배치 뽑기",
+        "席替え抽選",
+        "Asignación de asientos al azar",
+      ],
+      [
+        "Shuffle the class list to assign seats in order, fairly and in seconds.",
+        "학급 명단을 섞어 순서대로 자리를 배정해요. 몇 초면 자리 배치가 끝납니다.",
+        "名簿をシャッフルして順番に席を割り当てます。",
+        "Mezcla la lista de clase y asigna los asientos en orden en segundos.",
+      ],
+      {
+        count: 24,
+        guide: [
+          "Enter the class list, one student per line. Set the number of winners to the whole class and draw several winners at once, then assign seats in the order shown: first student to seat 1, second to seat 2, and so on. Save the result as a CSV or print it for the classroom wall. To split the class into rows or table groups instead, set the number of teams and use “Make random teams” for balanced group sizes. If two students share a name, always add their class numbers (for example, Alex 3 and Alex 17): a batch draw picks each identical name only once, so an unnumbered duplicate would leave one seat empty.",
+          "학급 명단을 한 줄에 한 명씩 입력하세요. 추첨 인원을 전체 학생 수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누른 뒤, 나온 순서대로 첫 번째 학생부터 1번 자리, 2번 자리 순으로 배정하면 됩니다. 결과는 CSV로 저장하거나 인쇄해 교실에 붙일 수 있습니다. 분단·모둠별로 나누려면 팀 수를 정해 ‘무작위 팀 만들기’를 쓰면 인원수가 고르게 나뉩니다. 동명이인은 반드시 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 여러 명 추첨은 같은 이름을 한 번만 뽑으므로, 번호 없이 같은 이름을 두 번 넣으면 한 자리가 빕니다.",
+          "学級名簿を1行に1名ずつ入力します。当選者数を全員分に設定して複数抽選を行い、表示された順に1番の席、2番の席へ割り当ててください。結果はCSVに保存したり、印刷して教室に貼ったりできます。列や班ごとに分ける場合は、チーム数を決めて「ランダムにチーム分け」を使うと人数が均等になります。同姓同名の生徒には必ず出席番号を付けてください（例：田中 3番、田中 17番）。複数抽選では同じ名前は1回だけ選ばれるため、番号なしで重複すると席が1つ空いてしまいます。",
+          "Introduce la lista de clase, un estudiante por línea. Define el número de ganadores como toda la clase, sortea varios a la vez y asigna los asientos en el orden mostrado: el primero al asiento 1, el segundo al asiento 2, y así sucesivamente. Guarda el resultado como CSV o imprímelo para el aula. Para dividir la clase en filas o mesas, define el número de equipos y usa «Crear equipos aleatorios» para grupos equilibrados. Si dos estudiantes se llaman igual, añade siempre su número de lista (por ejemplo, Alex 3 y Alex 17): el sorteo múltiple elige cada nombre idéntico una sola vez, así que un duplicado sin número dejaría un asiento vacío.",
+        ],
+      },
+    ),
+    P(
+      "cleaning-duty",
+      [
+        "Cleaning duty picker",
+        "청소 당번 뽑기",
+        "掃除当番抽選",
+        "Selector de turno de limpieza",
+      ],
+      [
+        "Pick this week's cleaning duty from the class list without arguments.",
+        "학급 명단에서 이번 주 청소 당번을 공정하게 뽑아요.",
+        "名簿から今週の掃除当番を公平に選びます。",
+        "Elige el turno de limpieza de la semana desde la lista de clase.",
+      ],
+      {
+        count: 24,
+        guide: [
+          "Enter the class list, set the number of winners to the duty members you need, and draw several winners at once. Next week, remove this week's duty members from the list before drawing again so the job rotates evenly; save the trimmed list on this device to reuse it. You can also enter cleaning areas instead (classroom floor, windows, hallway) and spin to assign each area. If two students share a name, add their class numbers to tell them apart (for example, Alex 3 and Alex 17).",
+          "학급 명단을 입력하고 추첨 인원을 필요한 당번 수로 정한 뒤 ‘여러 명 한 번에 추첨’을 누르세요. 다음 주에는 이번 주 당번을 명단에서 빼고 다시 뽑으면 청소 당번이 골고루 돌아갑니다. 줄인 명단은 이 기기에 저장해 다시 쓸 수 있습니다. 학생 이름 대신 청소 구역(교실 바닥, 창문, 복도 등)을 입력해 룰렛으로 구역을 배정할 수도 있습니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번).",
+          "学級名簿を入力し、当選者数を必要な当番の人数に設定して複数抽選を行います。翌週は今週の当番を名簿から外して抽選すると、掃除当番が均等に回ります。減らした名簿はこの端末に保存して再利用できます。生徒名の代わりに掃除区域（教室の床、窓、廊下など）を入力し、ルーレットで区域を割り当てることもできます。同姓同名の生徒は出席番号を付けて区別してください（例：田中 3番、田中 17番）。",
+          "Introduce la lista de clase, define el número de ganadores como los miembros del turno que necesitas y sortea varios a la vez. La semana siguiente, quita de la lista a quienes tuvieron el turno antes de sortear de nuevo para que rote de forma equitativa; guarda la lista reducida en este dispositivo para reutilizarla. También puedes introducir zonas de limpieza (suelo del aula, ventanas, pasillo) y girar para asignar cada zona. Si dos estudiantes se llaman igual, añade su número de lista para distinguirlos (por ejemplo, Alex 3 y Alex 17).",
+        ],
+      },
     ),
     P(
       "party",

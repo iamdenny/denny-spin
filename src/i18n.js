@@ -11,7 +11,7 @@ const rows = {
   workspaceHint: ["Your workspace · no account needed", "나만의 작업 공간 · 가입 없이 바로", "あなたの作業スペース・登録不要", "Tu espacio · sin registro"],
   dedupe: ["Remove duplicate names", "중복 이름 정리", "重複する名前を削除", "Quitar nombres duplicados"],
   deduped: ["Duplicate names removed", "중복 이름을 정리했습니다", "重複を削除しました", "Duplicados eliminados"],
-  uniqueHint: ["Batch draws use unique names. Single spins keep every entry.", "여러 명 추첨은 같은 이름을 한 번만 뽑습니다. 단일 추첨은 입력한 항목 수를 따릅니다.", "複数抽選では同じ名前を一度だけ選びます。通常の抽選は各項目が対象です。", "El sorteo múltiple usa nombres únicos. La ruleta mantiene cada entrada."],
+  uniqueHint: ["Batch draws pick each name once. If two people share a name, add a number to tell them apart (e.g. Alex 3, Alex 17). Single spins keep every entry.", "여러 명 추첨은 같은 이름을 한 번만 뽑습니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 단일 추첨은 입력한 항목 수를 따릅니다.", "複数抽選では同じ名前を一度だけ選びます。同姓同名の人がいる場合は番号を付けて区別してください（例：田中 3番、田中 17番）。通常の抽選は各項目が対象です。", "El sorteo múltiple elige cada nombre una vez. Si dos personas se llaman igual, añade un número para distinguirlas (p. ej., Alex 3, Alex 17). La ruleta mantiene cada entrada."],
   batch: ["Pick multiple winners", "여러 명 한 번에 추첨", "複数の当選者を抽選", "Sortear varios ganadores"],
   winnerCount: ["Number of winners", "추첨 인원", "当選者数", "Número de ganadores"],
   batchInvalid: ["Choose 1 up to the number of unique names.", "1부터 중복을 제외한 이름 수까지 선택해 주세요.", "1から重複を除く名前の数まで選択してください。", "Elige entre 1 y el número de nombres únicos."],

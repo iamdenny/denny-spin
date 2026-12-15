@@ -1,10 +1,10 @@
 const content = {
   "spin": {
     "paths": [
-      "name-picker",
-      "classroom",
-      "team-generator",
-      "presentation-order"
+      "class-list-picker",
+      "presentation-order",
+      "seat-assignment",
+      "cleaning-duty"
     ],
     "qa": [
       [
@@ -33,6 +33,20 @@ const content = {
           "추첨은 브라우저에서 실행되며 저장한 명단은 이 기기에 남습니다. 공유 링크에는 입력 항목이 포함되므로 공개해도 되는 이름만 공유하세요.",
           "抽選はブラウザ内で実行され、保存先はこの端末です。共有リンクには入力内容が含まれるため、公開してよい名前だけ共有してください。",
           "El selector funciona en tu navegador y guarda la lista en este dispositivo. El enlace compartido contiene las entradas; comparte solo nombres que puedas divulgar."
+        ]
+      ],
+      [
+        [
+          "What if two students share a name?",
+          "동명이인이 있으면 어떻게 입력하나요?",
+          "同姓同名の生徒がいる場合は？",
+          "¿Y si dos estudiantes se llaman igual?"
+        ],
+        [
+          "Add each student's class number so they become separate entries (for example, Alex 3 and Alex 17). The same name entered twice is twice as likely in a single spin, and counts only once in a batch draw or after duplicate cleanup, which matters for seat assignment and presentation order.",
+          "이름 뒤에 출석번호를 붙여 서로 다른 항목으로 만드세요(예: 김민준 3번, 김민준 17번). 같은 이름을 그대로 두 번 넣으면 단일 추첨에서는 뽑힐 확률이 두 배가 되고, 여러 명 추첨과 중복 이름 정리에서는 한 명으로 합쳐집니다. 자리 배치와 발표 순서에서는 특히 번호로 구분해야 합니다.",
+          "出席番号を付けて別の項目にしてください（例：田中 3番、田中 17番）。同じ名前を2回入れると通常の抽選では確率が2倍になり、複数抽選や重複整理では1人として扱われます。席替えや発表順では特に番号での区別が必要です。",
+          "Añade el número de lista de cada estudiante para que sean entradas distintas (por ejemplo, Alex 3 y Alex 17). El mismo nombre escrito dos veces tiene el doble de probabilidad en un giro individual y cuenta una sola vez en el sorteo múltiple o tras quitar duplicados, algo importante para asignar asientos y el orden de presentación."
         ]
       ]
     ]

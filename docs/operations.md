@@ -26,7 +26,7 @@ GA measurement IDs and public verification records are not credentials. Never ad
 
 ## Implemented workflows
 
-Random name selection, unique batch draws, balanced teams, explicit duplicate cleanup, CSV export and input snapshot sharing. Duplicate rows remain separate entries in ordinary spins; shared snapshots contain inputs, not generated winners.
+Random name selection, unique batch draws, balanced teams, explicit duplicate cleanup, CSV export and input snapshot sharing. Teacher presets (`class-list-picker`, `presentation-order`, `seat-assignment`, `cleaning-duty`, plus the existing `classroom` presenter wheel) start from a 24-entry class list and explain distinguishing same-name students by class number, since batch draws pick each identical name once. Duplicate rows remain separate entries in ordinary spins; shared snapshots contain inputs, not generated winners.
 
 Official promotion artwork occupies the top, bottom and desktop rails. On narrow screens the top banners become a horizontally scrollable row; focus mode hides surrounding promotions.
 

@@ -2,7 +2,7 @@
 
 Production: https://spin.iamdenny.com/en/
 
-Random name selection, unique batch draws, balanced teams, explicit duplicate cleanup, CSV export and input snapshot sharing. Duplicate rows remain separate entries in ordinary spins; shared snapshots contain inputs, not generated winners.
+Random name selection, unique batch draws, balanced teams, explicit duplicate cleanup, CSV export and input snapshot sharing. Teacher presets cover class-list draws, presentation order, seat assignment and cleaning duty, with same-name students distinguished by class number. Duplicate rows remain separate entries in ordinary spins; shared snapshots contain inputs, not generated winners.
 
 ## Development
 
@@ -10,7 +10,7 @@ Node.js 24.22.1 (24.x), native ES modules, no runtime dependencies. Run `npm run
 
 ## Content and languages
 
-The reviewed release contains **300 distinct activities** and **1220 indexable pages**. English starts at `/en/`; Korean, Japanese and Spanish use `/ko/`, `/ja/` and `/es/`. Translation variants are pages, not additional activities. Existing routes and IDs must be preserved. Historical expansion documents record earlier release counts.
+The reviewed release contains **303 distinct activities** and **1232 indexable pages**. English starts at `/en/`; Korean, Japanese and Spanish use `/ko/`, `/ja/` and `/es/`. Translation variants are pages, not additional activities. Existing routes and IDs must be preserved. Historical expansion documents record earlier release counts.
 
 ## Privacy, analytics and revenue
 

@@ -53,7 +53,7 @@ function app(lang, p) {
 }
 function cards(lang, full = false, current = null) {
   const featuredSlugs = {
-    spin: ["name-picker", "team-generator", "presentation-order", "classroom", "party", "numbers", "dinner", "yes-no"],
+    spin: ["name-picker", "class-list-picker", "presentation-order", "seat-assignment", "cleaning-duty", "team-generator", "classroom", "dinner"],
     type: ["one-minute", "beginner", "custom", "punctuation", "daily", "thirty-seconds", "two-minutes", "numbers"],
     bracket: ["8-team", "16-team", "round-robin", "7-player-league", "4-team", "32-team", "table-tennis", "badminton"],
   }[kind];

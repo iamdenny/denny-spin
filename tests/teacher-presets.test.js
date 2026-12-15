@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { presets } from "../src/content.js";
+import { translator } from "../src/i18n.js";
+import { discovery } from "../scripts/discovery.mjs";
+
+const teacherSlugs = [
+  "class-list-picker",
+  "presentation-order",
+  "seat-assignment",
+  "cleaning-duty",
+  "classroom",
+];
+const bySlug = new Map(presets.spin.map((p) => [p.slug, p]));
+
+test("teacher presets exist with Korean search titles and class-size defaults", () => {
+  const expectedTitles = {
+    "class-list-picker": "학급 명단 뽑기",
+    "presentation-order": "발표 순서 뽑기",
+    "seat-assignment": "자리 배치 뽑기",
+    "cleaning-duty": "청소 당번 뽑기",
+    classroom: "수업 발표자 뽑기",
+  };
+  for (const slug of teacherSlugs) {
+    const preset = bySlug.get(slug);
+    assert.ok(preset, slug);
+    assert.equal(preset.title[1], expectedTitles[slug]);
+    assert.equal(preset.count, 24, slug);
+    for (const field of [preset.title, preset.desc, preset.guide]) {
+      assert.equal(field.length, 4, slug);
+      assert.ok(field.every((s) => typeof s === "string" && s.trim().length > 0), slug);
+    }
+  }
+});
+
+test("teacher guides and batch hint explain same-name students by class number", () => {
+  for (const slug of teacherSlugs) {
+    assert.ok(bySlug.get(slug).guide[1].includes("동명이인"), slug);
+    assert.ok(bySlug.get(slug).guide[1].includes("출석번호"), slug);
+  }
+  const hint = translator("ko")("uniqueHint");
+  assert.ok(hint.includes("동명이인"));
+  assert.ok(hint.includes("출석번호"));
+});
+
+test("home discovery links the teacher presets", () => {
+  const html = discovery("spin", "ko", presets.spin, (p) => `/ko/tools/${p.slug}/`);
+  for (const slug of teacherSlugs.slice(0, 4))
+    assert.ok(html.includes(`href="/ko/tools/${slug}/"`), slug);
+  assert.ok(html.includes("동명이인이 있으면 어떻게 입력하나요?"));
+});
