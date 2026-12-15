@@ -183,6 +183,34 @@ export function safeState(kind, s) {
   )
     throw Error("state");
   const out = { v: 1, kind, names: s.names };
+  if (kind === "spin" && s.result) {
+    // A shared draw result rides along with the entry list. Invalid results
+    // are dropped instead of rejecting the whole link.
+    const validName = (x) =>
+      typeof x === "string" && x.trim() && x.length <= 60 && s.names.includes(x);
+    const r = s.result;
+    if (
+      (r.mode === "single" || r.mode === "batch") &&
+      Array.isArray(r.winners) &&
+      r.winners.length >= 1 &&
+      r.winners.length <= s.names.length &&
+      (r.mode !== "single" || r.winners.length === 1) &&
+      r.winners.every(validName)
+    )
+      out.result = { mode: r.mode, winners: r.winners };
+    else if (
+      r.mode === "teams" &&
+      Array.isArray(r.teams) &&
+      r.teams.length >= 2 &&
+      r.teams.length <= s.names.length &&
+      r.teams.every(
+        (team) =>
+          Array.isArray(team) && team.length >= 1 && team.every(validName),
+      ) &&
+      r.teams.flat().length <= s.names.length
+    )
+      out.result = { mode: "teams", teams: r.teams };
+  }
   if (kind === "bracket") {
     if (
       !["knockout", "league"].includes(s.mode) ||

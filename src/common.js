@@ -7,8 +7,8 @@ export function status(text) {
   $("status").textContent = text;
   if ($("tool-feedback")) $("tool-feedback").textContent = text;
 }
-export function track(event) {
-  if (window.dennyTrack) window.dennyTrack(event);
+export function track(event, params) {
+  if (window.dennyTrack) window.dennyTrack(event, params);
 }
 export function readShared() {
   if (!location.hash.startsWith("#s=")) return null;
@@ -68,7 +68,7 @@ export function wireStorage(getState, restore) {
         box.select();
         status(t("copyError"));
       }
-      track("share_snapshot");
+      track("share_snapshot", { has_result: Boolean(state.result) });
     } catch {
       status(t("invalid"));
     }

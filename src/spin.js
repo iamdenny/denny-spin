@@ -15,7 +15,8 @@ let names = config.names,
   last = null,
   history = [],
   batchWinners = [],
-  currentTeams = [];
+  currentTeams = [],
+  currentResult = null;
 const colors = [
   "#ffd35d",
   "#ef6b53",
@@ -70,6 +71,7 @@ function clearSelection() {
   $("batch-results").hidden = true;
   batchWinners = [];
   currentTeams = [];
+  currentResult = null;
 }
 function update() {
   try {
@@ -120,7 +122,7 @@ $("spin").onclick = () => {
   angle += 360 * 5 + delta;
   $("wheel").style.transform = `rotate(${angle}deg)`;
   status(t("spinning"));
-  track("spin_wheel");
+  track("spin_wheel", { entries_count: names.length });
   const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 3600;
   setTimeout(() => {
     busy = false;
@@ -136,6 +138,12 @@ $("spin").onclick = () => {
       .map((x) => `<li>${escape(x)}</li>`)
       .join("");
     status(t("winner") + " " + names[index]);
+    currentResult = { mode: "single", winners: [names[index]] };
+    track("draw_complete", {
+      entries_count: names.length,
+      winners_count: 1,
+      mode: "single",
+    });
     sound();
   }, ms);
 };
@@ -153,6 +161,7 @@ $("remove").onclick = () => {
   $("teams-panel").hidden = true;
   batchWinners = [];
   currentTeams = [];
+  currentResult = null;
   draw();
 };
 $("teams").onclick = () => {
@@ -167,7 +176,16 @@ $("teams").onclick = () => {
           `<section class="team-card"><h3>${t("team")} ${i + 1}</h3><ol>${a.map((n) => `<li>${escape(n)}</li>`).join("")}</ol></section>`,
       )
       .join("");
-    track("create_teams");
+    currentResult = { mode: "teams", teams };
+    track("create_teams", {
+      entries_count: names.length,
+      teams_count: teams.length,
+    });
+    track("draw_complete", {
+      entries_count: names.length,
+      teams_count: teams.length,
+      mode: "teams",
+    });
     status(t("teams"));
   } catch {
     status(t("teamCount") + ": 2–" + names.length);
@@ -195,22 +213,128 @@ $("batch").onclick = () => {
   $("history").innerHTML = history.map((name) => `<li>${escape(name)}</li>`).join("");
   status(t("batchTitle") + " · " + count);
   $("batch-results").scrollIntoView({ block: "nearest" });
-  track("batch_draw");
+  currentResult = { mode: "batch", winners: batchWinners };
+  track("batch_draw", { entries_count: names.length, winners_count: count });
+  track("draw_complete", {
+    entries_count: names.length,
+    winners_count: count,
+    mode: "batch",
+  });
 };
 $("export-draw").onclick = () => download("denny-spin-draw.csv", csv([["#", t("winner")], ...batchWinners.map((name, i) => [i + 1, name])]));
 $("export-teams").onclick = () => download("denny-spin-teams.csv", csv([[t("team"), t("names")], ...currentTeams.flatMap((team, i) => team.map((name) => [i + 1, name]))]));
 $("download").onclick = () =>
   download("denny-spin.csv", csv([[t("history")], ...history.map((n) => [n])]));
+function showResult(result) {
+  currentResult = result;
+  if (!result) return;
+  if (result.mode === "single") {
+    last = names.indexOf(result.winners[0]);
+    $("winner-name").textContent = result.winners[0];
+    $("winner").hidden = false;
+    $("remove").disabled = last < 0;
+  } else if (result.mode === "batch") {
+    batchWinners = result.winners;
+    $("batch-list").innerHTML = batchWinners
+      .map((name) => `<li>${escape(name)}</li>`)
+      .join("");
+    $("batch-results").hidden = false;
+  } else if (result.mode === "teams") {
+    currentTeams = result.teams;
+    $("teams-panel").hidden = false;
+    $("team-results").innerHTML = currentTeams
+      .map(
+        (a, i) =>
+          `<section class="team-card"><h3>${t("team")} ${i + 1}</h3><ol>${a.map((n) => `<li>${escape(n)}</li>`).join("")}</ol></section>`,
+      )
+      .join("");
+  }
+}
 function restore(s) {
   clearSelection();
   names = s.names;
   $("entries").value = names.join("\n");
   draw();
+  if (s.result) showResult(s.result);
 }
+function resultLines() {
+  if (!currentResult) return [];
+  if (currentResult.mode === "teams")
+    return currentResult.teams.map(
+      (team, i) => `${t("team")} ${i + 1}: ${team.join(", ")}`,
+    );
+  return currentResult.winners.map((name, i) =>
+    currentResult.mode === "batch" ? `${i + 1}. ${name}` : name,
+  );
+}
+async function saveResultCard() {
+  if (!currentResult) {
+    status(t("noResult"));
+    return;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff9ed";
+  ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = "#754bce";
+  ctx.fillRect(0, 0, 1200, 18);
+  ctx.fillStyle = "#28251f";
+  ctx.textAlign = "center";
+  ctx.font = "700 44px system-ui, sans-serif";
+  ctx.fillText(t("resultCardTitle"), 600, 110);
+  const lines = [];
+  ctx.font = "600 40px system-ui, sans-serif";
+  for (const line of resultLines()) {
+    let rest = line;
+    while (rest && lines.length < 9) {
+      let cut = rest.length;
+      while (cut > 1 && ctx.measureText(rest.slice(0, cut)).width > 1020)
+        cut--;
+      lines.push(rest.slice(0, cut));
+      rest = rest.slice(cut).trimStart();
+    }
+    if (lines.length >= 9) break;
+  }
+  if (resultLines().length > lines.length) lines[8] += " …";
+  lines.forEach((line, i) => ctx.fillText(line, 600, 210 + i * 52));
+  ctx.font = "500 30px system-ui, sans-serif";
+  ctx.fillStyle = "#754bce";
+  ctx.fillText("spin.iamdenny.com", 600, 580);
+  const blob = await new Promise((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
+  );
+  if (!blob) return;
+  track("download_result_card", { mode: currentResult.mode });
+  const file = new File([blob], "denny-spin-result.png", {
+    type: "image/png",
+  });
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: t("resultCardTitle") });
+      return;
+    } catch {
+      // Fall through to a plain download when sharing is cancelled/unavailable.
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "denny-spin-result.png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$("result-card")?.addEventListener("click", saveResultCard);
 const shared = readShared();
 if (shared) restore(shared);
 wireStorage(
-  () => ({ v: 1, kind: "spin", names: entries($("entries").value) }),
+  () => ({
+    v: 1,
+    kind: "spin",
+    names: entries($("entries").value),
+    ...(currentResult ? { result: currentResult } : {}),
+  }),
   restore,
 );
 draw();

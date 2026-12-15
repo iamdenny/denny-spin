@@ -113,6 +113,27 @@ test("snapshot roundtrip and malicious states rejected", () => {
   );
   assert.throws(() => decodeState("x".repeat(24001)));
 });
+test("spin snapshot carries a validated draw result", () => {
+  const s = { v: 1, kind: "spin", names: ["A", "B", "C", "D"] };
+  for (const result of [
+    { mode: "single", winners: ["B"] },
+    { mode: "batch", winners: ["C", "A"] },
+    { mode: "teams", teams: [["A", "C"], ["B", "D"]] },
+  ])
+    assert.deepEqual(
+      safeState("spin", decodeState(encodeState({ ...s, result }))),
+      { ...s, result },
+    );
+  // Results naming people outside the entry list are dropped, link still opens.
+  assert.deepEqual(
+    safeState("spin", { ...s, result: { mode: "single", winners: ["Z"] } }),
+    s,
+  );
+  assert.deepEqual(
+    safeState("spin", { ...s, result: { mode: "teams", teams: [["A"]] } }),
+    s,
+  );
+});
 test("completed knockout snapshot restores only valid advancing results", () => {
   const s = {
     v: 1,
