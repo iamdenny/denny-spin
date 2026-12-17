@@ -1,6 +1,7 @@
 const content = {
   "spin": {
     "paths": [
+      "christmas-gift-exchange",
       "class-list-picker",
       "presentation-order",
       "seat-assignment",

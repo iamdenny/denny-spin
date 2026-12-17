@@ -356,6 +356,30 @@ export const presets = {
       },
     ),
     P(
+      "christmas-gift-exchange",
+      [
+        "Christmas gift exchange picker (Secret Santa)",
+        "크리스마스 선물교환·마니또 뽑기",
+        "クリスマスプレゼント交換・シークレットサンタ抽選",
+        "Selector de intercambio de regalos de Navidad (amigo secreto)",
+      ],
+      [
+        "Draw who gives to whom for a Christmas gift exchange or Secret Santa, without repeats.",
+        "크리스마스 선물교환·마니또에서 누가 누구에게 줄지 중복 없이 뽑아요.",
+        "クリスマスのプレゼント交換やシークレットサンタで、誰が誰に渡すかを重複なく決めます。",
+        "Sortea quién regala a quién en el intercambio de Navidad o amigo secreto, sin repeticiones.",
+      ],
+      {
+        count: 12,
+        guide: [
+          "Enter everyone joining the gift exchange, one name per line. For a Secret Santa draw, set the number of winners to the whole group and draw several winners at once: the order shown is the giving chain, so the first person gives to the second, the second to the third, and the last person gives to the first. Nobody draws themselves and nobody is left out. To hand out gifts one at a time at the party instead, spin the wheel for each gift and use “Remove winner” so each name comes up only once. The list is processed only in this browser; a share link contains the names you entered, so share it only when that is acceptable.",
+          "선물교환에 참여하는 사람 이름을 한 줄에 한 명씩 입력하세요. 마니또를 정할 때는 추첨 인원을 전체 인원수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누르면, 나온 순서가 그대로 선물 전달 순서가 됩니다. 첫 번째 사람이 두 번째 사람에게, 두 번째 사람이 세 번째 사람에게 주고, 마지막 사람이 첫 번째 사람에게 주면 본인이 본인에게 주는 경우 없이 전원이 한 번씩 주고받습니다. 파티 현장에서 선물을 하나씩 나눠 줄 때는 룰렛을 돌리고 ‘당첨 항목 제외’를 눌러 같은 이름이 두 번 나오지 않게 하세요. 명단은 이 브라우저에서만 처리되며, 공유 링크에는 입력한 이름이 포함되므로 공개해도 되는 경우에만 공유하세요.",
+          "プレゼント交換に参加する人の名前を1行に1名ずつ入力します。シークレットサンタを決める場合は、当選者数を全員分に設定して複数抽選を行うと、表示された順番がそのまま渡す順番になります。1番目の人が2番目の人へ、2番目の人が3番目の人へ渡し、最後の人が1番目の人へ渡すと、自分に当たることなく全員が1回ずつ渡して受け取れます。パーティーで1つずつ配る場合は、ルーレットを回して「当選項目を除く」を押し、同じ名前が2回出ないようにしてください。名簿はこのブラウザ内でのみ処理され、共有リンクには入力した名前が含まれるため、公開してよい場合にだけ共有してください。",
+          "Introduce a todas las personas que participan en el intercambio, un nombre por línea. Para el amigo secreto, define el número de ganadores como todo el grupo y sortea varios a la vez: el orden mostrado es la cadena de entrega, así la primera persona regala a la segunda, la segunda a la tercera y la última a la primera. Nadie se regala a sí mismo y nadie queda fuera. Para repartir los regalos uno a uno en la fiesta, gira la ruleta por cada regalo y usa «Quitar opción elegida» para que cada nombre salga una sola vez. La lista se procesa solo en este navegador; el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando sea aceptable.",
+        ],
+      },
+    ),
+    P(
       "party",
       [
         "Party activity picker",
