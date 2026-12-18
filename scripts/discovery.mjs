@@ -3,6 +3,7 @@ const content = {
     "paths": [
       "christmas-gift-exchange",
       "new-year-resolution",
+      "lunar-new-year-wheel",
       "class-list-picker",
       "presentation-order",
       "seat-assignment",

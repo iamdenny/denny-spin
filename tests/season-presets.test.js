@@ -39,3 +39,21 @@ test("home discovery links the new year resolution preset", () => {
   const html = discovery("spin", "ko", presets.spin, (p) => `/ko/tools/${p.slug}/`);
   assert.ok(html.includes('href="/ko/tools/new-year-resolution/"'));
 });
+
+const lunar = presets.spin.find((p) => p.slug === "lunar-new-year-wheel");
+
+test("lunar new year wheel preset exists with seasonal search titles", () => {
+  assert.ok(lunar);
+  assert.equal(lunar.title[1], "설날 세뱃돈·덕담 룰렛");
+  assert.ok(lunar.title[0].includes("Lunar New Year"));
+  for (const field of [lunar.title, lunar.desc, lunar.guide, lunar.list]) {
+    assert.equal(field.length, 4);
+    assert.ok(field.every((v) => (typeof v === "string" ? v.trim().length > 0 : v.length === 12)));
+  }
+  assert.ok(lunar.guide[1].includes("덕담"));
+});
+
+test("home discovery links the lunar new year wheel preset", () => {
+  const html = discovery("spin", "ko", presets.spin, (p) => `/ko/tools/${p.slug}/`);
+  assert.ok(html.includes('href="/ko/tools/lunar-new-year-wheel/"'));
+});
