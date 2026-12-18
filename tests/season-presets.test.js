@@ -21,3 +21,21 @@ test("home discovery links the christmas gift exchange preset", () => {
   const html = discovery("spin", "ko", presets.spin, (p) => `/ko/tools/${p.slug}/`);
   assert.ok(html.includes('href="/ko/tools/christmas-gift-exchange/"'));
 });
+
+const newYear = presets.spin.find((p) => p.slug === "new-year-resolution");
+
+test("new year resolution preset exists with seasonal search titles", () => {
+  assert.ok(newYear);
+  assert.equal(newYear.title[1], "새해 목표·2027년 다짐 룰렛");
+  assert.ok(newYear.title[0].includes("New Year resolution"));
+  for (const field of [newYear.title, newYear.desc, newYear.guide, newYear.list]) {
+    assert.equal(field.length, 4);
+    assert.ok(field.every((v) => (typeof v === "string" ? v.trim().length > 0 : v.length === 12)));
+  }
+  assert.ok(newYear.guide[1].includes("다짐"));
+});
+
+test("home discovery links the new year resolution preset", () => {
+  const html = discovery("spin", "ko", presets.spin, (p) => `/ko/tools/${p.slug}/`);
+  assert.ok(html.includes('href="/ko/tools/new-year-resolution/"'));
+});
