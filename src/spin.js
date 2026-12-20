@@ -310,9 +310,19 @@ async function saveResultCard() {
   const file = new File([blob], "denny-spin-result.png", {
     type: "image/png",
   });
+  const cardTitle =
+      document.querySelector("h1")?.textContent.trim() ||
+      t("resultCardTitle"),
+    pageUrl = location.origin + location.pathname,
+    shareText = `${cardTitle}: ${resultLines().join(" / ")}`.slice(0, 300);
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: t("resultCardTitle") });
+      await navigator.share({
+        files: [file],
+        title: cardTitle,
+        text: shareText,
+        url: pageUrl,
+      });
       return;
     } catch {
       // Fall through to a plain download when sharing is cancelled/unavailable.
