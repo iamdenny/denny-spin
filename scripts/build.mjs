@@ -67,10 +67,13 @@ function cards(lang, full = false, current = null) {
   return `<section class="subsection"><div class="section-title"><h2>${heading}</h2><span>${presets[kind].length}</span></div>${full ? `<label for="catalog-search">${search}</label><input type="search" id="catalog-search" class="catalog-search" autocomplete="off" aria-controls="catalog-grid"><p id="catalog-count" class="small" role="status">${items.length} / ${items.length}</p>` : ""}<div class="cards" ${full ? 'id="catalog-grid"' : ""}>${items.map((p, i) => `<a class="card" href="${local(lang, "tools/" + p.slug + "/")}"><span class="card-icon" aria-hidden="true">${["✳", "↗", "◷", "⌘", "⤢", "≋", "↻", "＋"][i % 8]}</span><h3>${e(L(p.title, lang))}</h3><p>${e(L(p.desc, lang))}</p></a>`).join("")}</div>${full ? "" : `<p><a class="button secondary" href="${local(lang,"explore/")}">${more} (${presets[kind].length}) →</a></p>`}</section>`;
 }
 function presetNotes(lang, p) {
-  if (!p.guide) return "";
+  if (!p.guide && !p.faq) return "";
   const vocabulary = p.vocabulary || p.list;
   const label = {en:"Inside this activity",ko:"이 콘텐츠 활용하기",ja:"このコンテンツの使い方",es:"Cómo aprovechar esta actividad"}[lang];
-  return `<article class="article"><h2>${label}</h2><p>${e(L(p.guide,lang))}</p>${vocabulary ? `<ul class="vocabulary-list">${L(vocabulary,lang).map(word=>`<li>${e(word)}</li>`).join("")}</ul>` : ""}</article>`;
+  const faqLabel = {en:"Frequently asked questions",ko:"자주 묻는 질문",ja:"よくある質問",es:"Preguntas frecuentes"}[lang];
+  const guide = p.guide ? `<article class="article"><h2>${label}</h2><p>${e(L(p.guide,lang))}</p>${vocabulary ? `<ul class="vocabulary-list">${L(vocabulary,lang).map(word=>`<li>${e(word)}</li>`).join("")}</ul>` : ""}</article>` : "";
+  const faq = p.faq ? `<article class="article"><h2>${faqLabel}</h2>${p.faq.map(([q,a])=>`<h3>${e(L(q,lang))}</h3><p>${e(L(a,lang))}</p>`).join("")}</article>` : "";
+  return guide + faq;
 }
 function how(lang) {
   const t = translator(lang);
@@ -189,6 +192,15 @@ function page(lang, p, title, desc, body, preset = null, noindex = false) {
       browserRequirements: "Requires JavaScript",
       inLanguage: lang,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    });
+  if (preset && preset.faq)
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: preset.faq.map(([q, a]) => ({
+        "@type": "Question",
+        name: L(q, lang),
+        acceptedAnswer: { "@type": "Answer", text: L(a, lang) },
+      })),
     });
   if (p)
     graph.push({

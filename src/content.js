@@ -458,6 +458,24 @@ export const presets = {
           "すべてを一度に変えようとせず、ルーレットを回して今年まず始める抱負を一つ選びましょう。大きすぎると感じたら今週できる最初の一歩に小さくするか、その項目を除いて回し直してください。教室や家族の集まりでは一人ずつ回して始め方を話し、\u300c当選項目を除く\u300dを使うと同じ目標が重なりません。リストを自分の目標に1行ずつ書き換えてリンクを共有すれば、友達も同じルーレットを回せます。",
           "Gira la ruleta para elegir un propósito con el que empezar el año, en lugar de intentar cambiarlo todo a la vez. Si el resultado parece demasiado grande, redúcelo a un primer paso para esta semana o quítalo y gira de nuevo. En clase o en familia, gira una vez por persona y que cada una diga cómo empezará; usa \u00abQuitar opción elegida\u00bb para que nadie repita meta. También puedes sustituir la lista por tus propias metas, una por línea, y compartir el enlace para que tus amigos giren la misma ruleta.",
         ],
+        faq: [
+          [
+            ["How do I use the New Year resolution wheel?", "새해 목표 룰렛은 어떻게 사용하나요?", "新年の目標ルーレットの使い方は？", "¿Cómo uso la ruleta de propósitos de Año Nuevo?"],
+            ["Press spin and the wheel picks one of 12 doable 2027 goals, such as walking 20 minutes daily or reading 12 books. If the result does not fit, spin again, or shrink it to a first step you can do this week. One clear goal you actually start beats a long list you abandon in January.", "룰렛을 돌리면 매일 20분 걷기, 책 12권 읽기처럼 실천 가능한 2027년 목표 12개 중 하나가 뽑힙니다. 마음에 들지 않으면 다시 돌리거나, 이번 주에 할 수 있는 첫 단계로 줄여 보세요. 길게 적어 두고 1월에 포기하는 목록보다 실제로 시작하는 목표 하나가 낫습니다.", "回すと、毎日20分歩く、本を12冊読むなど、実行できる2027年の目標12個から一つが選ばれます。合わなければ回し直すか、今週できる最初の一歩に小さくしましょう。1月に諦める長いリストより、実際に始める目標一つが大切です。", "Gira la ruleta y elegirá una de 12 metas alcanzables para 2027, como caminar 20 minutos al día o leer 12 libros. Si no encaja, gira de nuevo o redúcela a un primer paso para esta semana. Una meta que empiezas vale más que una lista larga que abandonas en enero."],
+          ],
+          [
+            ["Can I use it in a classroom or with family?", "교실이나 가족 모임에서도 쓸 수 있나요?", "教室や家族でも使えますか？", "¿Puedo usarla en clase o en familia?"],
+            ["Yes. Spin once per person and let each person say how they will start. Use Remove winner after each spin so nobody gets the same goal twice. It works well for January classroom goal-setting, a family New Year activity, or a team kickoff where everyone shares one goal.", "네. 한 사람씩 돌려 각자 시작 방법을 말하게 하세요. 돌릴 때마다 당첨 항목 제외를 누르면 같은 목표가 두 번 나오지 않습니다. 1월 교실 목표 세우기, 가족 새해 모임, 팀 킥오프에서 각자 목표 하나를 나누는 활동으로 좋습니다.", "はい。一人ずつ回して、始め方を話してもらいましょう。回すたびに当選項目を除くを使うと同じ目標が重なりません。1月の教室の目標決め、家族の新年行事、チームのキックオフに最適です。", "Sí. Gira una vez por persona y que cada una diga cómo empezará. Usa Quitar opción elegida tras cada giro para que nadie repita meta. Funciona para fijar metas en clase en enero, en familia o en el arranque de un equipo."],
+          ],
+          [
+            ["Can I put my own goals on the wheel?", "내 목표를 직접 넣을 수 있나요?", "自分の目標を入れられますか？", "¿Puedo poner mis propias metas?"],
+            ["Yes. Replace the list with your own goals, one per line, then spin. You can also share a link to the same wheel so friends or students spin your exact list. Your entries stay in this browser; a share link contains the list you entered.", "네. 목록을 내 목표로 한 줄에 하나씩 바꿔서 돌리면 됩니다. 같은 룰렛 링크를 공유하면 친구나 학생들도 내 목록 그대로 돌릴 수 있습니다. 입력 내용은 이 브라우저에 남고, 공유 링크에는 입력한 목록이 포함됩니다.", "はい。リストを自分の目標に1行ずつ書き換えて回せます。同じルーレットのリンクを共有すれば、友達や生徒も同じリストで回せます。入力はこのブラウザ内に残り、共有リンクにはリストが含まれます。", "Sí. Sustituye la lista por tus metas, una por línea, y gira. También puedes compartir un enlace a la misma ruleta para que amigos o estudiantes giren tu lista exacta. Tus entradas quedan en este navegador; el enlace compartido contiene la lista."],
+          ],
+          [
+            ["Is the resolution wheel free? Do I need an account?", "무료인가요? 가입이 필요한가요?", "無料ですか？登録は必要ですか？", "¿Es gratis? ¿Necesito una cuenta?"],
+            ["It is free and needs no sign-up. The wheel runs in your browser on phone, tablet or computer, so you can save this page and come back in January when you are planning your year.", "무료이고 가입도 필요 없습니다. 휴대폰·태블릿·컴퓨터 브라우저에서 바로 돌아가니, 이 페이지를 저장해 두고 1월에 한 해를 계획할 때 다시 꺼내 쓰세요.", "無料で登録も不要です。スマホ、タブレット、パソコンのブラウザでそのまま動くので、このページを保存して1月の計画に使ってください。", "Es gratis y no requiere registro. Funciona en el navegador del móvil, la tableta o el ordenador, así que guarda esta página y vuelve en enero para planear tu año."],
+          ],
+        ],
       },
     ),
     P(
