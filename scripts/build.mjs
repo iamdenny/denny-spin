@@ -265,7 +265,7 @@ for (const lang of langs) {
       lang,
       "tools/" + p.slug + "/",
       L(p.title, lang),
-      L(p.desc, lang) + " " + L(site.description, lang),
+      p.faq ? L(p.desc, lang) : L(p.desc, lang) + " " + L(site.description, lang),
       app(lang, p) + presetNotes(lang, p) + how(lang) + cards(lang, false, p),
       p,
     );
