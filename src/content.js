@@ -358,24 +358,46 @@ export const presets = {
     P(
       "christmas-gift-exchange",
       [
-        "Christmas gift exchange picker (Secret Santa)",
-        "크리스마스 선물교환·마니또 뽑기",
-        "クリスマスプレゼント交換・シークレットサンタ抽選",
-        "Selector de intercambio de regalos de Navidad (amigo secreto)",
+        "Secret Santa gift exchange picker",
+        "마니또 뽑기·선물 교환 추첨",
+        "シークレットサンタ・プレゼント交換抽選",
+        "Amigo secreto: selector de intercambio de regalos",
       ],
       [
-        "Draw who gives to whom for a Christmas gift exchange or Secret Santa, without repeats.",
-        "크리스마스 선물교환·마니또에서 누가 누구에게 줄지 중복 없이 뽑아요.",
-        "クリスマスのプレゼント交換やシークレットサンタで、誰が誰に渡すかを重複なく決めます。",
-        "Sortea quién regala a quién en el intercambio de Navidad o amigo secreto, sin repeticiones.",
+        "Draw Secret Santa pairs for a gift exchange: everyone gives once and receives once, nobody draws themselves, no sign-up.",
+        "학교·직장 마니또 뽑기와 선물 교환 추첨을 가입 없이 바로 하세요. 전원이 한 번씩 주고받고, 본인이 본인에게 주는 경우는 없습니다.",
+        "シークレットサンタやプレゼント交換で、誰が誰に渡すかを登録なしで決めます。全員が1回ずつ渡して受け取り、自分に当たることはありません。",
+        "Sortea el amigo secreto o intercambio de regalos sin registro: cada persona regala una vez y recibe una vez, nadie se regala a sí mismo.",
       ],
       {
         count: 12,
         guide: [
-          "Enter everyone joining the gift exchange, one name per line. For a Secret Santa draw, set the number of winners to the whole group and draw several winners at once: the order shown is the giving chain, so the first person gives to the second, the second to the third, and the last person gives to the first. Nobody draws themselves and nobody is left out. To hand out gifts one at a time at the party instead, spin the wheel for each gift and use “Remove winner” so each name comes up only once. The list is processed only in this browser; a share link contains the names you entered, so share it only when that is acceptable.",
-          "선물교환에 참여하는 사람 이름을 한 줄에 한 명씩 입력하세요. 마니또를 정할 때는 추첨 인원을 전체 인원수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누르면, 나온 순서가 그대로 선물 전달 순서가 됩니다. 첫 번째 사람이 두 번째 사람에게, 두 번째 사람이 세 번째 사람에게 주고, 마지막 사람이 첫 번째 사람에게 주면 본인이 본인에게 주는 경우 없이 전원이 한 번씩 주고받습니다. 파티 현장에서 선물을 하나씩 나눠 줄 때는 룰렛을 돌리고 ‘당첨 항목 제외’를 눌러 같은 이름이 두 번 나오지 않게 하세요. 명단은 이 브라우저에서만 처리되며, 공유 링크에는 입력한 이름이 포함되므로 공개해도 되는 경우에만 공유하세요.",
-          "プレゼント交換に参加する人の名前を1行に1名ずつ入力します。シークレットサンタを決める場合は、当選者数を全員分に設定して複数抽選を行うと、表示された順番がそのまま渡す順番になります。1番目の人が2番目の人へ、2番目の人が3番目の人へ渡し、最後の人が1番目の人へ渡すと、自分に当たることなく全員が1回ずつ渡して受け取れます。パーティーで1つずつ配る場合は、ルーレットを回して「当選項目を除く」を押し、同じ名前が2回出ないようにしてください。名簿はこのブラウザ内でのみ処理され、共有リンクには入力した名前が含まれるため、公開してよい場合にだけ共有してください。",
-          "Introduce a todas las personas que participan en el intercambio, un nombre por línea. Para el amigo secreto, define el número de ganadores como todo el grupo y sortea varios a la vez: el orden mostrado es la cadena de entrega, así la primera persona regala a la segunda, la segunda a la tercera y la última a la primera. Nadie se regala a sí mismo y nadie queda fuera. Para repartir los regalos uno a uno en la fiesta, gira la ruleta por cada regalo y usa «Quitar opción elegida» para que cada nombre salga una sola vez. La lista se procesa solo en este navegador; el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando sea aceptable.",
+          "Enter everyone joining the gift exchange or Secret Santa, one name per line. For the draw, set the number of winners to the whole group and draw several winners at once: the order shown is the giving chain, so the first person gives to the second, the second to the third, and the last person gives to the first. Nobody draws themselves and nobody is left out. To hand out gifts one at a time at the party instead, spin the wheel for each gift and use “Remove winner” so each name comes up only once. The list is processed only in this browser; a share link contains the names you entered, so share it only when that is acceptable.",
+          "마니또·선물교환에 참여하는 사람 이름을 한 줄에 한 명씩 입력하세요. 마니또를 정할 때는 추첨 인원을 전체 인원수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누르면, 나온 순서가 그대로 선물 전달 순서가 됩니다. 첫 번째 사람이 두 번째 사람에게, 두 번째 사람이 세 번째 사람에게 주고, 마지막 사람이 첫 번째 사람에게 주면 본인이 본인에게 주는 경우 없이 전원이 한 번씩 주고받습니다. 파티 현장에서 선물을 하나씩 나눠 줄 때는 룰렛을 돌리고 ‘당첨 항목 제외’를 눌러 같은 이름이 두 번 나오지 않게 하세요. 명단은 이 브라우저에서만 처리되며, 공유 링크에는 입력한 이름이 포함되므로 공개해도 되는 경우에만 공유하세요.",
+          "シークレットサンタ・プレゼント交換に参加する人の名前を1行に1名ずつ入力します。決める場合は、当選者数を全員分に設定して複数抽選を行うと、表示された順番がそのまま渡す順番になります。1番目の人が2番目の人へ、2番目の人が3番目の人へ渡し、最後の人が1番目の人へ渡すと、自分に当たることなく全員が1回ずつ渡して受け取れます。パーティーで1つずつ配る場合は、ルーレットを回して「当選項目を除く」を押し、同じ名前が2回出ないようにしてください。名簿はこのブラウザ内でのみ処理され、共有リンクには入力した名前が含まれるため、公開してよい場合にだけ共有してください。",
+          "Introduce a todas las personas que participan en el amigo secreto o intercambio de regalos, un nombre por línea. Para el sorteo, define el número de ganadores como todo el grupo y sortea varios a la vez: el orden mostrado es la cadena de entrega, así la primera persona regala a la segunda, la segunda a la tercera y la última a la primera. Nadie se regala a sí mismo y nadie queda fuera. Para repartir los regalos uno a uno en la fiesta, gira la ruleta por cada regalo y usa «Quitar opción elegida» para que cada nombre salga una sola vez. La lista se procesa solo en este navegador; el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando sea aceptable.",
+        ],
+        faq: [
+          [
+            ["Can someone draw themselves in this Secret Santa picker?", "마니또 뽑기에서 본인이 본인에게 주는 경우가 생기나요?", "シークレットサンタで自分に当たることはありますか？", "¿Puede alguien regalarse a sí mismo en este sorteo de amigo secreto?"],
+            ["No. Draw the whole group at once and the order shown is the giving chain: the first person gives to the second, the second to the third, and the last person gives to the first. Everyone gives once and receives once, and nobody is paired with themselves.", "아니요. 전체 인원을 한 번에 추첨하면 나온 순서가 선물 전달 순서가 됩니다. 첫 번째 사람이 두 번째 사람에게, 두 번째 사람이 세 번째 사람에게 주고, 마지막 사람이 첫 번째 사람에게 주므로 전원이 한 번씩 주고받고 본인에게 주는 경우는 없습니다.", "いいえ。全員分を一度に抽選すると、表示された順番が渡す順番になります。1番目の人が2番目の人へ、2番目の人が3番目の人へ渡し、最後の人が1番目の人へ渡すため、全員が1回ずつ渡して受け取り、自分に当たることはありません。", "No. Sortea a todo el grupo a la vez y el orden mostrado es la cadena de entrega: la primera persona regala a la segunda, la segunda a la tercera y la última a la primera. Cada persona regala una vez y recibe una vez, y nadie queda emparejado consigo mismo."],
+          ],
+          [
+            ["How many people do you need for a gift exchange draw?", "마니또는 최소 몇 명부터 의미가 있나요?", "プレゼント交換は何人からできますか？", "¿Cuántas personas se necesitan para el intercambio de regalos?"],
+            ["Three or more works best, because with three people nobody can guess their giver right away. With two people the draw still works, but each person simply gives to the other, so there is no secret left.", "3명부터 의미가 있습니다. 3명이면 누가 내 마니또인지 바로 알 수 없기 때문입니다. 2명도 추첨은 되지만 서로 주고받는 것이라 비밀이 남지 않습니다.", "3人以上がおすすめです。3人いれば誰が自分の担当かすぐには分かりません。2人でも抽選はできますが、互いに渡し合うだけなので秘密にはなりません。", "Tres o más funciona mejor, porque con tres personas nadie adivina enseguida quién le regala. Con dos personas el sorteo funciona, pero cada una regala a la otra y no queda secreto."],
+          ],
+          [
+            ["How do I keep the Secret Santa result secret?", "마니또 결과는 어떻게 비밀로 유지하나요?", "結果を秘密にするにはどうすればよいですか？", "¿Cómo mantengo en secreto el resultado del amigo secreto?"],
+            ["Do not share the result link with the group: a share link contains the names you entered, so anyone opening it can work out the chain. Instead, let only the organizer see the drawn order and tell each person privately who they give to.", "결과 링크를 단체에 공유하지 마세요. 공유 링크에는 입력한 이름이 포함되어 열어 본 사람이 전달 순서를 알아낼 수 있습니다. 추첨 순서는 진행자만 보고, 각 사람에게 누구에게 줄지 따로 알려 주세요.", "結果のリンクをグループに共有しないでください。共有リンクには入力した名前が含まれるため、開いた人が渡す順番を推測できます。抽選結果は進行役だけが見て、各人に渡す相手を個別に伝えてください。", "No compartas el enlace del resultado con el grupo: el enlace compartido contiene los nombres introducidos, así que quien lo abra puede deducir la cadena. Que solo la persona organizadora vea el orden sorteado y avise en privado a cada participante a quién regala."],
+          ],
+          [
+            ["Can I exclude couples or certain pairs?", "커플처럼 특정 짝을 제외할 수 있나요?", "カップルなど特定の組み合わせを除外できますか？", "¿Puedo excluir parejas o combinaciones concretas?"],
+            ["Exclusion rules are not supported yet. If an unwanted pair comes up, draw again until the chain works for your group; with a classroom or office group this usually takes only a try or two.", "제외 규칙은 아직 지원하지 않습니다. 원하지 않는 짝이 나오면 우리 모임에 맞는 순서가 나올 때까지 다시 추첨하세요. 교실·직장 모임에서는 보통 한두 번이면 됩니다.", "除外ルールはまだ対応していません。望まない組み合わせが出たら、グループに合う順番になるまで抽選し直してください。教室や職場では通常1〜2回で決まります。", "Las reglas de exclusión aún no están disponibles. Si sale una pareja no deseada, sortea de nuevo hasta que la cadena funcione para tu grupo; en clase o en la oficina suele bastar uno o dos intentos."],
+          ],
+          [
+            ["Is the manitto draw free? Are names saved?", "무료인가요? 입력한 이름이 저장되나요?", "無料ですか？名前は保存されますか？", "¿El sorteo es gratis? ¿Se guardan los nombres?"],
+            ["It is free and needs no sign-up or email. The list is processed only in this browser and is not sent to a server, so you can draw a class or office gift exchange right away.", "무료이고 가입이나 이메일도 필요 없습니다. 명단은 이 브라우저에서만 처리되고 서버로 전송되지 않으므로, 학교·직장 마니또를 바로 뽑을 수 있습니다.", "無料で、登録もメールアドレスも不要です。名簿はこのブラウザ内でのみ処理され、サーバーには送信されないため、教室や職場の抽選をすぐに行えます。", "Es gratis y no requiere registro ni correo. La lista se procesa solo en este navegador y no se envía a ningún servidor, así que puedes sortear el amigo secreto de la clase o la oficina al momento."],
+          ],
         ],
       },
     ),
