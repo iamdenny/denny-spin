@@ -187,16 +187,16 @@ export const presets = {
     P(
       "classroom",
       [
-        "Classroom wheel",
-        "수업 발표자 뽑기",
-        "授業の発表者選び",
-        "Ruleta para clase",
+        "Classroom presenter picker wheel",
+        "발표자 뽑기 룰렛·랜덤 이름 뽑기",
+        "発表者選びルーレット・ランダム名前抽選",
+        "Ruleta para elegir presentadores en clase",
       ],
       [
-        "Take turns without repeating a winner.",
-        "뽑힌 사람은 제외하고 차례를 정해요.",
-        "当たった人を除いて順番を決めます。",
-        "Organiza turnos sin repetir ganadores.",
+        "Pick the next presenter at random from your class list, no sign-up. Remove each winner so everyone gets a turn without repeats.",
+        "학급 명단에서 발표자를 랜덤으로 뽑는 무료 룰렛입니다. 뽑힌 학생을 제외하고 다시 돌리면 중복 없이 모두에게 차례가 돌아갑니다. 가입 없이 바로 사용하세요.",
+        "学級名簿から発表者をランダムに選ぶ無料ルーレットです。当たった生徒を除いて回すと、重複なく全員に順番が回ります。登録は不要です。",
+        "Ruleta gratuita para elegir al azar quién presenta en clase. Quita a cada persona elegida y todos tendrán su turno sin repeticiones, sin registro.",
       ],
       {
         count: 24,
@@ -205,6 +205,28 @@ export const presets = {
           "학급 명단을 한 줄에 한 명씩 입력하고 룰렛을 돌려 발표자를 뽑으세요. 뽑힌 학생은 ‘당첨 항목 제외’로 빼고 다음 발표자를 뽑으면 중복 없이 차례가 골고루 돌아갑니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 같은 이름을 그대로 두 번 넣으면 단일 추첨에서 뽑힐 확률이 두 배가 됩니다.",
           "学級名簿を1行に1名ずつ入力し、ルーレットで発表者を選びます。当たった生徒は「当選項目を除く」で外してから次を選ぶと、重複なく順番が回ります。同姓同名の生徒は出席番号を付けて区別してください（例：田中 3番、田中 17番）。同じ名前を2回入れると、通常の抽選で当たる確率が2倍になります。",
           "Pega la lista de clase, un estudiante por línea, y gira para elegir quién presenta. Usa «Quitar opción elegida» tras cada turno para que el siguiente giro elija a otra persona sin repeticiones. Si dos estudiantes se llaman igual, añade su número de lista para distinguirlos (por ejemplo, Alex 3 y Alex 17); escribir el mismo nombre dos veces duplica su probabilidad en un giro individual.",
+        ],
+        faq: [
+          [
+            ["Can I pick presenters without repeats until everyone has a turn?", "모두 한 번씩 발표할 때까지 중복 없이 뽑을 수 있나요?", "全員が1回ずつ発表するまで重複なく選べますか？", "¿Puedo elegir presentadores sin repeticiones hasta que todos participen?"],
+            ["Yes. After each student presents, press “Remove winner” and spin again: the next spin picks only from students who have not presented yet, so turns go around the whole class without repeats. When the wheel is empty, everyone has had a turn and you can start a new round with the full list.", "네. 학생이 발표한 뒤 ‘당첨 항목 제외’를 누르고 다시 돌리면, 아직 발표하지 않은 학생 중에서만 다음 발표자가 뽑혀 중복 없이 차례가 골고루 돌아갑니다. 룰렛이 비면 전원이 한 번씩 발표한 것이므로 전체 명단으로 새 라운드를 시작하세요.", "はい。生徒が発表したら「当選項目を除く」を押して再度回すと、まだ発表していない生徒の中から次の発表者が選ばれ、重複なく順番が回ります。ルーレットが空になったら全員が1回ずつ発表したので、名簿全体で新しいラウンドを始められます。", "Sí. Cuando un estudiante termine de presentar, pulsa «Quitar opción elegida» y gira de nuevo: el siguiente giro elige solo entre quienes aún no han presentado, así los turnos recorren toda la clase sin repeticiones. Cuando la ruleta quede vacía, todos habrán participado y podrás empezar una nueva ronda con la lista completa."],
+          ],
+          [
+            ["How do I leave out absent students?", "결석한 학생은 어떻게 빼나요?", "欠席した生徒はどう外しますか？", "¿Cómo excluyo a los estudiantes ausentes?"],
+            ["Delete absent students from the list before spinning, or if an absent student is picked, remove them with “Remove winner” and spin again. Keeping the absent names out from the start is cleaner, because the remaining wheel then matches who is actually in class.", "돌리기 전에 명단에서 결석한 학생을 지우거나, 결석자가 뽑히면 ‘당첨 항목 제외’로 빼고 다시 돌리세요. 처음부터 빼 두는 쪽이 깔끔합니다. 남은 룰렛이 실제 출석 학생과 일치하기 때문입니다.", "回す前に名簿から欠席した生徒を消すか、欠席者が選ばれたら「当選項目を除く」で外して回し直してください。最初から外しておく方が、残りのルーレットが実際の出席者と一致して分かりやすくなります。", "Borra de la lista a los estudiantes ausentes antes de girar, o si sale uno ausente, quítalo con «Quitar opción elegida» y gira de nuevo. Excluirlos desde el principio es más limpio, porque la ruleta restante coincide con quienes están en clase."],
+          ],
+          [
+            ["Can I pick by class number instead of names?", "이름 대신 출석번호로 뽑을 수 있나요?", "名前の代わりに出席番号で選べますか？", "¿Puedo elegir por número de lista en vez de por nombres?"],
+            ["Yes. Enter numbers instead of names, one per line (for example 1 to 25), and the wheel picks a number. This is handy when you do not want student names on the projector screen, or when you have not typed the roster yet.", "네. 이름 대신 1번부터 25번처럼 출석번호를 한 줄에 하나씩 입력하면 번호로 뽑힙니다. 전자칠판에 학생 이름을 띄우고 싶지 않거나 명단을 아직 입력하지 않았을 때 편합니다.", "はい。名前の代わりに1番から25番のように出席番号を1行に1つずつ入力すると、番号で選ばれます。電子黒板に生徒の名前を表示したくない場合や、名簿をまだ入力していない場合に便利です。", "Sí. Introduce números en vez de nombres, uno por línea (por ejemplo del 1 al 25), y la ruleta elegirá un número. Es útil cuando no quieres mostrar los nombres en la pantalla o aún no has escrito la lista."],
+          ],
+          [
+            ["What if two students share the same name?", "동명이인 학생이 있으면 어떻게 입력하나요?", "同姓同名の生徒がいる場合はどう入力しますか？", "¿Qué pasa si dos estudiantes se llaman igual?"],
+            ["Add their class numbers to tell them apart, for example “Minjun 3” and “Minjun 17”. Entering the exact same name twice makes that name twice as likely in a single spin, so unnumbered duplicates quietly break the fairness of the draw.", "출석번호를 붙여 구분하세요. 예를 들어 ‘김민준 3번’과 ‘김민준 17번’처럼 입력합니다. 같은 이름을 그대로 두 번 넣으면 단일 추첨에서 뽑힐 확률이 두 배가 되어 공평함이 깨집니다.", "出席番号を付けて区別してください。例えば「田中 3番」と「田中 17番」のように入力します。同じ名前をそのまま2回入れると通常の抽選で当たる確率が2倍になり、公平さが崩れます。", "Añade su número de lista para distinguirlos, por ejemplo «Alex 3» y «Alex 17». Escribir el mismo nombre dos veces duplica su probabilidad en un giro individual, así que los duplicados sin número rompen la equidad del sorteo."],
+          ],
+          [
+            ["Is the presenter picker free? Are student names saved?", "무료인가요? 학생 이름이 저장되나요?", "無料ですか？生徒の名前は保存されますか？", "¿El selector de presentadores es gratis? ¿Se guardan los nombres?"],
+            ["It is free and needs no sign-up or email. The class list is processed only in this browser and is not sent to a server. Note that a share link contains the names you entered, so share it only when showing the roster is acceptable.", "무료이고 가입이나 이메일도 필요 없습니다. 학급 명단은 이 브라우저에서만 처리되고 서버로 전송되지 않습니다. 다만 공유 링크에는 입력한 이름이 포함되므로, 명단을 보여 줘도 되는 경우에만 공유하세요.", "無料で、登録もメールアドレスも不要です。学級名簿はこのブラウザ内でのみ処理され、サーバーには送信されません。ただし共有リンクには入力した名前が含まれるため、名簿を見せてよい場合にだけ共有してください。", "Es gratis y no requiere registro ni correo. La lista de clase se procesa solo en este navegador y no se envía a ningún servidor. Ten en cuenta que el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando mostrar la lista sea aceptable."],
+          ],
         ],
       },
     ),

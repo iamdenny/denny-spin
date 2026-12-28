@@ -19,7 +19,7 @@ test("teacher presets exist with Korean search titles and class-size defaults", 
     "presentation-order": "발표 순서 뽑기",
     "seat-assignment": "자리 배치 뽑기",
     "cleaning-duty": "청소 당번 뽑기",
-    classroom: "수업 발표자 뽑기",
+    classroom: "발표자 뽑기 룰렛·랜덤 이름 뽑기",
   };
   for (const slug of teacherSlugs) {
     const preset = bySlug.get(slug);
@@ -30,6 +30,19 @@ test("teacher presets exist with Korean search titles and class-size defaults", 
       assert.equal(field.length, 4, slug);
       assert.ok(field.every((s) => typeof s === "string" && s.trim().length > 0), slug);
     }
+  }
+});
+
+test("classroom presenter landing has keyword title, focused desc and FAQ", () => {
+  const preset = bySlug.get("classroom");
+  assert.ok(preset.desc[1].includes("발표자"));
+  assert.ok(preset.desc[1].includes("중복 없이"));
+  assert.equal(preset.faq.length, 5);
+  for (const [q, a] of preset.faq) {
+    assert.equal(q.length, 4);
+    assert.equal(a.length, 4);
+    assert.ok(q.every((s) => s.trim().length > 0));
+    assert.ok(a.every((s) => s.trim().length > 0));
   }
 });
 
