@@ -308,16 +308,16 @@ export const presets = {
     P(
       "presentation-order",
       [
-        "Presentation order picker",
-        "발표 순서 뽑기",
-        "発表順抽選",
-        "Selector de orden de presentaciones",
+        "Presentation order picker · Random speaking order",
+        "발표 순서 뽑기·랜덤 순서 정하기",
+        "発表順抽選・ランダム順番決め",
+        "Selector de orden de presentaciones al azar",
       ],
       [
-        "Shuffle your list to create a speaking order.",
-        "명단을 섞어 발표 순서를 한 번에 정해요.",
-        "名簿を混ぜて発表順を一度に決めます。",
-        "Mezcla la lista para ordenar las intervenciones.",
+        "Set the whole presentation order at random in one draw, no sign-up. Save the order as a CSV or result card for the classroom.",
+        "발표자 명단을 넣으면 발표 순서를 랜덤으로 한 번에 정하는 무료 도구입니다. 결과는 CSV나 결과 카드로 저장해 교실에 공유하세요. 가입 없이 바로 사용합니다.",
+        "発表者の名簿を入れると、発表順をランダムに一度に決める無料ツールです。結果はCSVや結果カードに保存して教室で共有できます。登録は不要です。",
+        "Herramienta gratuita para decidir al azar todo el orden de presentaciones en un solo sorteo, sin registro. Guarda el orden como CSV o imagen de resultado.",
       ],
       {
         count: 24,
@@ -326,6 +326,28 @@ export const presets = {
           "발표자 명단을 한 줄에 한 명씩 입력하세요. 추첨 인원을 전체 인원수와 같게 정하고 ‘여러 명 한 번에 추첨’을 누르면, 나온 순서가 그대로 발표 순서가 됩니다. 결과는 CSV나 결과 카드로 저장할 수 있습니다. 간단히 정하려면 ‘순서 섞기’를 써도 됩니다. 한 명씩 뽑으려면 룰렛을 돌리고 뽑힌 학생을 제외하세요. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 여러 명 추첨은 같은 이름을 한 번만 뽑기 때문입니다.",
           "発表者を1行に1名ずつ入力します。当選者数を全員分に設定して複数抽選を行うと、表示された順番がそのまま発表順になります。結果はCSVや結果カードに保存できます。手早く決めるなら「順番をシャッフル」も使えます。1名ずつ選ぶ場合はルーレットを回し、当たった生徒を除いてください。同姓同名の生徒は出席番号を付けて区別します（例：田中 3番、田中 17番）。複数抽選では同じ名前は1回だけ選ばれるためです。",
           "Introduce a quienes presentan, uno por línea. Define el número de ganadores como toda la clase y sortea varios a la vez: el orden en que aparecen es el orden de presentación, y puedes guardarlo como CSV o imagen de resultado. «Mezclar opciones» también sirve para un orden rápido. Para elegir de uno en uno, gira la ruleta y quita a cada ganador. Si dos estudiantes se llaman igual, añade su número de lista (por ejemplo, Alex 3 y Alex 17), porque el sorteo múltiple elige cada nombre idéntico una sola vez.",
+        ],
+        faq: [
+          [
+            ["How do I set the whole presentation order at once?", "발표 순서를 한 번에 전부 정하려면 어떻게 하나요?", "発表順を一度に全部決めるにはどうしますか？", "¿Cómo decido todo el orden de presentaciones de una vez?"],
+            ["Enter the presenters one per line, set the number of winners to the whole group, and draw several winners at once. The order shown is the presentation order, from first to last. Save it as a CSV or a result card so the class can check who is next.", "발표자를 한 줄에 한 명씩 입력하고 추첨 인원을 전체 인원수와 같게 정한 뒤 ‘여러 명 한 번에 추첨’을 누르세요. 나온 순서가 첫 번째부터 마지막까지 그대로 발표 순서입니다. CSV나 결과 카드로 저장해 두면 다음 발표자를 바로 확인할 수 있습니다.", "発表者を1行に1名ずつ入力し、当選者数を全員分に設定して複数抽選を行ってください。表示された順番が最初から最後までそのまま発表順になります。CSVや結果カードに保存しておくと、次の発表者をすぐ確認できます。", "Introduce a quienes presentan, uno por línea, define el número de ganadores como todo el grupo y sortea varios a la vez. El orden mostrado es el orden de presentación, del primero al último. Guárdalo como CSV o imagen de resultado para consultar quién sigue."],
+          ],
+          [
+            ["Can I pick presenters one at a time instead?", "한 명씩 순서대로 뽑을 수도 있나요?", "1名ずつ順番に選ぶこともできますか？", "¿Puedo elegir a quienes presentan de uno en uno?"],
+            ["Yes. Spin the wheel to pick the next presenter, then use “Remove winner” after each turn so nobody is picked twice. This works well when you want the suspense of revealing each presenter live instead of fixing the full order in advance.", "네. 룰렛을 돌려 다음 발표자를 뽑고, 발표가 끝나면 ‘당첨 항목 제외’를 눌러 같은 사람이 두 번 뽑히지 않게 하세요. 전체 순서를 미리 정하지 않고 그 자리에서 한 명씩 공개하고 싶을 때 좋습니다.", "はい。ルーレットを回して次の発表者を選び、終わったら「当選項目を除く」を押すと同じ人が2回選ばれません。全体の順番を先に決めず、その場で1名ずつ発表者を明かしたい場合に向いています。", "Sí. Gira la ruleta para elegir a la siguiente persona y usa «Quitar opción elegida» tras cada turno para que nadie salga dos veces. Es ideal cuando quieres revelar cada turno en directo en vez de fijar todo el orden por adelantado."],
+          ],
+          [
+            ["What if someone is absent or needs to go later?", "결석했거나 순서를 뒤로 미뤄야 하면 어떻게 하나요?", "欠席したり順番を後ろにずらしたりする場合はどうしますか？", "¿Qué pasa si alguien falta o necesita pasar más tarde?"],
+            ["Remove absent presenters from the list before drawing so the order only includes people who are actually presenting. If someone needs a later slot, the simplest fair fix is to swap their place with a volunteer, or redraw the remaining presenters so the change is not decided by hand.", "추첨 전에 결석한 발표자를 명단에서 빼면 실제 발표자만으로 순서가 정해집니다. 순서를 뒤로 미뤄야 하면 자원하는 사람과 자리를 바꾸거나, 남은 발표자만 다시 추첨해 임의로 정하지 않는 쪽이 공정합니다.", "抽選前に欠席した発表者を名簿から外すと、実際に発表する人だけで順番が決まります。順番を後ろにずらす必要がある場合は、希望者と場所を交換するか、残りの発表者だけを再抽選すると手作業で決めずに済みます。", "Quita de la lista a quienes falten antes de sortear para que el orden solo incluya a quienes realmente presentan. Si alguien necesita un turno más tarde, lo más justo es intercambiar su lugar con una persona voluntaria o volver a sortear a quienes quedan."],
+          ],
+          [
+            ["What if two presenters share the same name?", "동명이인 발표자가 있으면 어떻게 입력하나요?", "同姓同名の発表者がいる場合はどう入力しますか？", "¿Qué pasa si dos personas se llaman igual?"],
+            ["Add class numbers to tell them apart, for example “Minjun 3” and “Minjun 17”. A batch draw picks each identical name only once, so entering the same name twice without numbers would leave one presenter out of the order entirely.", "출석번호를 붙여 구분하세요. 예를 들어 ‘김민준 3번’과 ‘김민준 17번’처럼 입력합니다. 여러 명 추첨은 같은 이름을 한 번만 뽑으므로, 번호 없이 같은 이름을 두 번 넣으면 한 명이 발표 순서에서 빠집니다.", "出席番号を付けて区別してください。例えば「田中 3番」と「田中 17番」のように入力します。複数抽選では同じ名前は1回だけ選ばれるため、番号なしで同じ名前を2回入れると1名が発表順から漏れてしまいます。", "Añade su número de lista para distinguirlos, por ejemplo «Alex 3» y «Alex 17». El sorteo múltiple elige cada nombre idéntico una sola vez, así que escribir el mismo nombre dos veces sin números dejaría a una persona fuera del orden."],
+          ],
+          [
+            ["Is the presentation order picker free? Are names saved?", "무료인가요? 발표자 이름이 저장되나요?", "無料ですか？発表者の名前は保存されますか？", "¿El selector de orden es gratis? ¿Se guardan los nombres?"],
+            ["It is free and needs no sign-up or email. The list is processed only in this browser and is not sent to a server. Note that a share link contains the names you entered, so share it only when showing the roster is acceptable; a CSV or result card is safer for posting the order.", "무료이고 가입이나 이메일도 필요 없습니다. 명단은 이 브라우저에서만 처리되고 서버로 전송되지 않습니다. 다만 공유 링크에는 입력한 이름이 포함되므로 명단을 보여 줘도 되는 경우에만 공유하세요. 순서를 게시할 때는 CSV나 결과 카드가 더 안전합니다.", "無料で、登録もメールアドレスも不要です。名簿はこのブラウザ内でのみ処理され、サーバーには送信されません。ただし共有リンクには入力した名前が含まれるため、名簿を見せてよい場合にだけ共有してください。順番を掲示する場合はCSVや結果カードの方が安全です。", "Es gratis y no requiere registro ni correo. La lista se procesa solo en este navegador y no se envía a ningún servidor. Ten en cuenta que el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando mostrar la lista sea aceptable; para publicar el orden es más seguro un CSV o la imagen de resultado."],
+          ],
         ],
       },
     ),

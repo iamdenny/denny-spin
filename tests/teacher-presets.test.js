@@ -16,7 +16,7 @@ const bySlug = new Map(presets.spin.map((p) => [p.slug, p]));
 test("teacher presets exist with Korean search titles and class-size defaults", () => {
   const expectedTitles = {
     "class-list-picker": "학급 명단 뽑기",
-    "presentation-order": "발표 순서 뽑기",
+    "presentation-order": "발표 순서 뽑기·랜덤 순서 정하기",
     "seat-assignment": "자리 배치 뽑기",
     "cleaning-duty": "청소 당번 뽑기",
     classroom: "발표자 뽑기 룰렛·랜덤 이름 뽑기",
@@ -43,6 +43,19 @@ test("classroom presenter landing has keyword title, focused desc and FAQ", () =
     assert.equal(a.length, 4);
     assert.ok(q.every((s) => s.trim().length > 0));
     assert.ok(a.every((s) => s.trim().length > 0));
+  }
+});
+
+test("presentation order landing has keyword title, focused desc and FAQ", () => {
+  const preset = bySlug.get("presentation-order");
+  assert.ok(preset.desc[1].includes("발표 순서"));
+  assert.ok(preset.desc[1].includes("랜덤"));
+  assert.equal(preset.faq.length, 5);
+  for (const [q, a] of preset.faq) {
+    assert.equal(q.length, 4);
+    assert.equal(a.length, 4);
+    assert.ok(q.every((x) => x.trim().length > 0));
+    assert.ok(a.every((x) => x.trim().length > 0));
   }
 });
 
