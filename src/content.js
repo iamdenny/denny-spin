@@ -378,16 +378,16 @@ export const presets = {
     P(
       "cleaning-duty",
       [
-        "Cleaning duty picker",
-        "청소 당번 뽑기",
-        "掃除当番抽選",
-        "Selector de turno de limpieza",
+        "Cleaning duty picker · Random class cleaning roster",
+        "청소 당번 뽑기·학급 청소 구역 배정",
+        "掃除当番抽選・学級の掃除区域割り当て",
+        "Selector de turno de limpieza de la clase al azar",
       ],
       [
-        "Pick this week's cleaning duty from the class list without arguments.",
-        "학급 명단에서 이번 주 청소 당번을 공정하게 뽑아요.",
-        "名簿から今週の掃除当番を公平に選びます。",
-        "Elige el turno de limpieza de la semana desde la lista de clase.",
+        "Pick this week's cleaning duty at random from the class list, no sign-up. Draw several duty members at once, remove last week's crew so the job rotates, and assign cleaning areas fairly.",
+        "학급 명단에서 이번 주 청소 당번을 랜덤으로 공정하게 뽑는 무료 도구입니다. 여러 명을 한 번에 추첨하고, 지난주 당번을 빼고 뽑으면 골고루 돌아갑니다. 청소 구역 배정도 가능합니다. 가입 없이 바로 사용합니다.",
+        "学級名簿から今週の掃除当番をランダムに公平に選ぶ無料ツールです。複数人を一度に抽選でき、先週の当番を外して引くと均等に回ります。掃除区域の割り当ても可能です。登録は不要です。",
+        "Herramienta gratuita para elegir al azar el turno de limpieza de esta semana desde la lista de clase, sin registro. Sortea a varias personas a la vez, quita al grupo de la semana pasada para que rote y asigna las zonas de limpieza.",
       ],
       {
         count: 24,
@@ -396,6 +396,28 @@ export const presets = {
           "학급 명단을 입력하고 추첨 인원을 필요한 당번 수로 정한 뒤 ‘여러 명 한 번에 추첨’을 누르세요. 다음 주에는 이번 주 당번을 명단에서 빼고 다시 뽑으면 청소 당번이 골고루 돌아갑니다. 줄인 명단은 이 기기에 저장해 다시 쓸 수 있습니다. 학생 이름 대신 청소 구역(교실 바닥, 창문, 복도 등)을 입력해 룰렛으로 구역을 배정할 수도 있습니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번).",
           "学級名簿を入力し、当選者数を必要な当番の人数に設定して複数抽選を行います。翌週は今週の当番を名簿から外して抽選すると、掃除当番が均等に回ります。減らした名簿はこの端末に保存して再利用できます。生徒名の代わりに掃除区域（教室の床、窓、廊下など）を入力し、ルーレットで区域を割り当てることもできます。同姓同名の生徒は出席番号を付けて区別してください（例：田中 3番、田中 17番）。",
           "Introduce la lista de clase, define el número de ganadores como los miembros del turno que necesitas y sortea varios a la vez. La semana siguiente, quita de la lista a quienes tuvieron el turno antes de sortear de nuevo para que rote de forma equitativa; guarda la lista reducida en este dispositivo para reutilizarla. También puedes introducir zonas de limpieza (suelo del aula, ventanas, pasillo) y girar para asignar cada zona. Si dos estudiantes se llaman igual, añade su número de lista para distinguirlos (por ejemplo, Alex 3 y Alex 17).",
+        ],
+        faq: [
+          [
+            ["How do I pick this week's cleaning duty?", "이번 주 청소 당번은 어떻게 뽑나요?", "今週の掃除当番はどうやって選びますか？", "¿Cómo elijo el turno de limpieza de esta semana?"],
+            ["Enter the class list one student per line, set the number of winners to how many duty members you need, and draw several winners at once. The students shown are this week's cleaning duty, chosen at random in front of the class so nobody can argue it was fixed.", "학급 명단을 한 줄에 한 명씩 입력하고 추첨 인원을 필요한 당번 수로 정한 뒤 ‘여러 명 한 번에 추첨’을 누르세요. 나온 학생이 이번 주 청소 당번입니다. 교실 화면에서 랜덤으로 뽑으니 정해 둔 결과라는 말이 나오지 않습니다.", "学級名簿を1行に1名ずつ入力し、当選者数を必要な当番の人数に設定して複数抽選を行ってください。表示された生徒が今週の掃除当番です。教室の画面でランダムに選ぶので、決め打ちだと言われません。", "Introduce la lista de clase, un estudiante por línea, define el número de ganadores como cuántas personas necesitas en el turno y sortea a varias a la vez. Quienes salgan forman el turno de limpieza de esta semana, elegidos al azar delante de la clase."],
+          ],
+          [
+            ["How do I stop the same students being picked every week?", "같은 학생만 계속 뽑히지 않게 하려면 어떻게 하나요?", "同じ生徒ばかり選ばれないようにするにはどうしますか？", "¿Cómo evito que salgan siempre las mismas personas?"],
+            ["Before next week's draw, remove this week's duty members from the list, then draw from everyone else. Save the trimmed list on this device so you can keep shrinking it until the whole class has had a turn, then start again from the full roster. There is no automatic date-by-date rotation table, so this manual remove-and-draw step is how the rotation stays fair.", "다음 주 추첨 전에 이번 주 당번을 명단에서 빼고 남은 학생 중에서 뽑으세요. 줄인 명단은 이 기기에 저장해 계속 줄여 가면 전원이 한 번씩 돌아갑니다. 날짜별 순환표가 자동으로 만들어지지는 않으므로, 이렇게 빼고 뽑는 방식이 골고루 돌리는 방법입니다.", "翌週の抽選前に今週の当番を名簿から外し、残りの生徒から選んでください。減らした名簿をこの端末に保存して少しずつ減らしていくと、全員に一度ずつ回ります。日付ごとの当番表が自動で作られるわけではないので、この「外して引く」手順が均等に回す方法です。", "Antes del sorteo de la próxima semana, quita de la lista a quienes tuvieron el turno y sortea entre el resto. Guarda la lista reducida en este dispositivo y sigue acortándola hasta que toda la clase haya pasado, y luego empieza de nuevo con la lista completa. No hay tabla de rotación automática por fechas, así que quitar y sortear es la forma de que rote de forma equitativa."],
+          ],
+          [
+            ["Can I assign cleaning areas instead of just picking people?", "당번만 뽑는 게 아니라 청소 구역도 나눌 수 있나요?", "当番を選ぶだけでなく掃除区域も分けられますか？", "¿Puedo asignar zonas de limpieza además de elegir personas?"],
+            ["Yes, two ways. Enter the cleaning areas (classroom floor, windows, hallway, blackboard) as the entries and spin once per duty member to assign each area, removing each area as it is taken. Or draw the duty members first and give out areas in the order they were drawn. A printable area chart is not generated, so save the result as a CSV or result card for the classroom wall.", "네, 두 가지 방법이 있습니다. 청소 구역(교실 바닥, 창문, 복도, 칠판 등)을 항목으로 입력해 당번 한 명씩 룰렛을 돌리며 구역을 배정하고, 정해진 구역은 제외하세요. 또는 당번을 먼저 뽑고 나온 순서대로 구역을 나눠 줘도 됩니다. 구역 표가 인쇄용으로 자동 생성되지는 않으니 결과는 CSV나 결과 카드로 저장해 교실에 붙이세요.", "はい、2つの方法があります。掃除区域（教室の床、窓、廊下、黒板など）を項目として入力し、当番1名ごとにルーレットを回して区域を割り当て、決まった区域は除いてください。または先に当番を選び、出た順に区域を配っても構いません。印刷用の区域表は自動生成されないので、結果はCSVや結果カードに保存して教室に貼ってください。", "Sí, de dos formas. Introduce las zonas de limpieza (suelo del aula, ventanas, pasillo, pizarra) como opciones y gira una vez por cada persona del turno, quitando cada zona al asignarla. O sortea primero al grupo y reparte las zonas en el orden en que salieron. No se genera una tabla de zonas para imprimir, así que guarda el resultado como CSV o imagen de resultado para el aula."],
+          ],
+          [
+            ["Can the same student be drawn twice in one duty draw?", "한 번 뽑을 때 같은 학생이 두 번 나올 수 있나요?", "一度の抽選で同じ生徒が2回出ることはありますか？", "¿Puede salir la misma persona dos veces en un sorteo?"],
+            ["No. Drawing several winners at once picks each entry only once, so a duty crew never contains the same name twice. If two students share a name, add class numbers (for example, Minjun 3 and Minjun 17), otherwise the identical name counts as one entry and one of them can never be picked.", "아니요. 여러 명을 한 번에 추첨하면 각 항목은 한 번만 뽑히므로 당번 명단에 같은 이름이 두 번 들어가지 않습니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 번호가 없으면 같은 이름이 한 항목으로 취급돼 한 명은 뽑힐 수 없습니다.", "いいえ。複数抽選では各項目は1回だけ選ばれるため、当番の名簿に同じ名前が2回入ることはありません。同姓同名の生徒には出席番号を付けてください（例：田中 3番、田中 17番）。番号がないと同じ名前が1項目として扱われ、1名は選ばれなくなります。", "No. Al sortear a varias personas a la vez, cada opción sale una sola vez, así que el grupo nunca contiene el mismo nombre dos veces. Si dos estudiantes se llaman igual, añade su número de lista (por ejemplo, Alex 3 y Alex 17); sin número, el nombre idéntico cuenta como una sola opción y una de las dos personas nunca podría salir."],
+          ],
+          [
+            ["Is the cleaning duty picker free? Are names saved?", "무료인가요? 학생 이름이 저장되나요?", "無料ですか？生徒の名前は保存されますか？", "¿El selector de turno de limpieza es gratis? ¿Se guardan los nombres?"],
+            ["It is free and needs no sign-up or email. The class list is processed only in this browser and is not sent to a server; a list you choose to save stays on this device. Note that a share link contains the names you entered, so share it only when showing the roster is acceptable — a CSV or result card is safer for posting this week's duty.", "무료이고 가입이나 이메일도 필요 없습니다. 학급 명단은 이 브라우저에서만 처리되고 서버로 전송되지 않으며, 저장한 명단은 이 기기에만 남습니다. 다만 공유 링크에는 입력한 이름이 포함되므로 명단을 보여 줘도 되는 경우에만 공유하세요. 이번 주 당번을 게시할 때는 CSV나 결과 카드가 더 안전합니다.", "無料で、登録もメールアドレスも不要です。学級名簿はこのブラウザ内でのみ処理され、サーバーには送信されません。保存した名簿はこの端末にだけ残ります。ただし共有リンクには入力した名前が含まれるため、名簿を見せてよい場合にだけ共有してください。今週の当番を掲示する場合はCSVや結果カードの方が安全です。", "Es gratis y no requiere registro ni correo. La lista de clase se procesa solo en este navegador y no se envía a ningún servidor; la lista que guardes queda en este dispositivo. Ten en cuenta que el enlace compartido contiene los nombres introducidos, así que compártelo solo cuando mostrar la lista sea aceptable; para publicar el turno de esta semana es más seguro un CSV o la imagen de resultado."],
+          ],
         ],
       },
     ),
