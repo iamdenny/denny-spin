@@ -293,17 +293,48 @@ export const presets = {
     P(
       "team-generator",
       [
-        "Random team generator",
-        "무작위 팀 나누기",
-        "ランダムチーム分け",
-        "Generador de equipos",
+        "Random team generator · Group maker",
+        "조 편성·팀 나누기 랜덤 프로그램",
+        "ランダムチーム分け・グループ編成",
+        "Generador de equipos y grupos al azar",
       ],
       [
-        "Split a group into teams with balanced sizes.",
-        "인원수가 고른 팀을 만들어요.",
-        "人数の均等なチームに分けます。",
-        "Forma equipos equilibrados en número.",
+        "Paste a class or participant list and split it into random teams or groups with balanced sizes, no sign-up. Save the result as a team CSV for class, sports day or a workshop.",
+        "학급 명단이나 참가자 명단을 넣으면 조 편성과 팀 나누기를 랜덤으로 해 주는 무료 프로그램입니다. 인원수가 고르게 나뉘고 결과는 팀 편성 CSV로 저장할 수 있습니다. 가입 없이 바로 사용합니다.",
+        "学級名簿や参加者名簿を入れると、チーム分けやグループ編成をランダムに行う無料ツールです。人数は均等に分かれ、結果はチーム表CSVに保存できます。登録は不要です。",
+        "Herramienta gratuita para dividir una lista de clase o de participantes en equipos y grupos al azar con tamaños equilibrados, sin registro. Guarda el resultado como CSV de equipos.",
       ],
+      {
+        count: 24,
+        guide: [
+          "Enter the class or participant list, one name per line, set the number of teams, and press “Make random teams”. Everyone is shuffled and dealt into the teams, so team sizes differ by at most one person. Save the result with “Download teams CSV” for the classroom wall or a group chat. If two students share a name, add their class numbers to tell them apart (for example, Alex 3 and Alex 17): a duplicated line is treated as a separate entry, so the same name could otherwise appear twice. Remove absent students before making teams.",
+          "학급 명단이나 참가자 명단을 한 줄에 한 명씩 입력하고 팀 수를 정한 뒤 ‘무작위 팀 만들기’를 누르세요. 전원을 섞어 팀에 나눠 담으므로 팀별 인원수는 최대 한 명 차이입니다. 결과는 ‘팀 편성 CSV 저장’으로 내려받아 교실에 붙이거나 단톡방에 공유할 수 있습니다. 동명이인은 출석번호를 붙여 구분하세요(예: 김민준 3번, 김민준 17번). 같은 이름을 두 줄로 넣으면 각각 한 항목으로 계산돼 같은 이름이 두 번 나올 수 있습니다. 결석한 학생은 팀을 만들기 전에 명단에서 빼세요.",
+          "学級名簿や参加者名簿を1行に1名ずつ入力し、チーム数を決めて「ランダムにチーム分け」を押してください。全員をシャッフルしてチームに配るため、チームごとの人数差は最大1名です。結果は「チーム表CSV保存」でダウンロードし、教室に貼ったりグループチャットで共有したりできます。同姓同名の生徒は出席番号を付けて区別してください（例：田中 3番、田中 17番）。同じ名前を2行入れるとそれぞれ1項目として扱われ、同じ名前が2回出ることがあります。欠席した生徒はチーム分けの前に名簿から外してください。",
+          "Introduce la lista de clase o de participantes, un nombre por línea, define el número de equipos y pulsa «Crear equipos aleatorios». Todas las personas se mezclan y se reparten entre los equipos, así que los tamaños difieren como máximo en una persona. Guarda el resultado con «Descargar equipos CSV» para el aula o un chat de grupo. Si dos estudiantes se llaman igual, añade su número de lista para distinguirlos (por ejemplo, Alex 3 y Alex 17): una línea duplicada cuenta como una opción separada, así que el mismo nombre podría aparecer dos veces. Quita a quienes falten antes de formar los equipos.",
+        ],
+        faq: [
+          [
+            ["How do I split a class list into random teams or groups?", "학급 명단을 랜덤으로 조 편성하려면 어떻게 하나요?", "学級名簿をランダムにグループ編成するにはどうしますか？", "¿Cómo divido una lista de clase en equipos o grupos al azar?"],
+            ["Enter the names one per line, set the number of teams you need, and press “Make random teams”. The whole list is shuffled and dealt into the teams in front of the class, so nobody can argue the groups were fixed. Download the teams CSV to post the result.", "이름을 한 줄에 한 명씩 입력하고 필요한 팀 수를 정한 뒤 ‘무작위 팀 만들기’를 누르세요. 명단 전체를 섞어 교실 화면에서 팀으로 나누므로 미리 정한 조라는 말이 나오지 않습니다. 결과는 팀 편성 CSV로 내려받아 게시하세요.", "名前を1行に1名ずつ入力し、必要なチーム数を決めて「ランダムにチーム分け」を押してください。名簿全体をシャッフルして教室の画面でチームに分けるので、決め打ちのグループだと言われません。結果はチーム表CSVをダウンロードして掲示してください。", "Introduce los nombres, uno por línea, define el número de equipos que necesitas y pulsa «Crear equipos aleatorios». Toda la lista se mezcla y se reparte en equipos delante de la clase, así nadie podrá decir que los grupos estaban arreglados. Descarga el CSV de equipos para publicar el resultado."],
+          ],
+          [
+            ["What if the number of people does not divide evenly into teams?", "인원수가 팀 수로 딱 나눠지지 않으면 어떻게 되나요?", "人数がチーム数で割り切れない場合はどうなりますか？", "¿Qué pasa si el número de personas no se divide exactamente entre los equipos?"],
+            ["Team sizes stay as even as possible and differ by at most one person. For example, 25 students in 4 teams become 7, 6, 6 and 6. Nobody is left out: everyone on the list is placed in exactly one team.", "팀별 인원수는 최대한 고르게 나뉘고 최대 한 명 차이입니다. 예를 들어 25명을 4팀으로 나누면 7명, 6명, 6명, 6명이 됩니다. 빠지는 사람은 없고 명단의 전원이 정확히 한 팀에 들어갑니다.", "チームごとの人数はできるだけ均等になり、差は最大1名です。例えば25名を4チームに分けると7名、6名、6名、6名になります。漏れる人はいず、名簿の全員がちょうど1つのチームに入ります。", "Los tamaños quedan lo más equilibrados posible y difieren como máximo en una persona. Por ejemplo, 25 estudiantes en 4 equipos quedan 7, 6, 6 y 6. Nadie queda fuera: cada persona de la lista entra en exactamente un equipo."],
+          ],
+          [
+            ["Can it balance skill or gender, or keep certain people together or apart?", "실력이나 성별 균형을 맞추거나, 같은 조·다른 조를 지정할 수 있나요?", "実力や性別のバランスを取ったり、同じグループ・別グループを指定したりできますか？", "¿Puede equilibrar nivel o género, o mantener a ciertas personas juntas o separadas?"],
+            ["No. This tool only shuffles at random and balances headcount, so it does not score skill, balance gender, or honor keep-together and keep-apart pairs. If a result is clearly lopsided, make the teams again or swap members by hand on the downloaded CSV. For a sports day where skill balance matters most, pick team captains first and draft in turns instead.", "아니요. 이 도구는 랜덤으로 섞어 인원수만 고르게 맞추므로 실력 점수, 성별 균형, 같은 조·다른 조 지정은 지원하지 않습니다. 결과가 한쪽으로 치우쳐 보이면 다시 만들거나 내려받은 CSV에서 직접 맞바꾸세요. 실력 균형이 가장 중요한 체육대회라면 팀장을 먼저 뽑아 차례로 지명하는 방식이 더 맞습니다.", "いいえ。このツールはランダムにシャッフルして人数だけを均等にするため、実力の点数化、性別バランス、同じグループ・別グループの指定には対応していません。結果が明らかに偏って見える場合は、作り直すか、ダウンロードしたCSVで直接入れ替えてください。実力バランスが最も重要なスポーツ大会では、チームリーダーを先に選び、順番に指名する方式が向いています。", "No. Esta herramienta solo mezcla al azar y equilibra el número de personas, así que no puntúa el nivel, no equilibra el género ni respeta parejas que deban ir juntas o separadas. Si un resultado queda claramente descompensado, vuelve a formar los equipos o intercambia miembros a mano en el CSV descargado. Para una jornada deportiva donde importa el nivel, elige primero a las capitanías y haz una selección por turnos."],
+          ],
+          [
+            ["What if two students share the same name?", "동명이인 학생이 있으면 어떻게 입력하나요?", "同姓同名の生徒がいる場合はどう入力しますか？", "¿Qué pasa si dos estudiantes se llaman igual?"],
+            ["Add class numbers to tell them apart, for example “Minjun 3” and “Minjun 17”. Unlike a batch draw, team making treats each line as a separate entry, so entering the same name twice without numbers puts that name into the teams twice and makes the result impossible to read.", "출석번호를 붙여 구분하세요. 예를 들어 ‘김민준 3번’과 ‘김민준 17번’처럼 입력합니다. 팀 만들기는 각 줄을 각각 한 항목으로 계산하므로, 번호 없이 같은 이름을 두 번 넣으면 그 이름이 팀에 두 번 들어가 결과를 알아보기 어렵습니다.", "出席番号を付けて区別してください。例えば「田中 3番」と「田中 17番」のように入力します。チーム分けでは各行がそれぞれ1項目として扱われるため、番号なしで同じ名前を2回入れると、その名前がチームに2回入り、結果が分かりにくくなります。", "Añade su número de lista para distinguirlos, por ejemplo «Alex 3» y «Alex 17». Al formar equipos, cada línea cuenta como una opción separada, así que escribir el mismo nombre dos veces sin números lo coloca dos veces en los equipos y hace el resultado imposible de leer."],
+          ],
+          [
+            ["Is the team generator free? Are names saved?", "무료인가요? 학생 이름이 저장되나요?", "無料ですか？生徒の名前は保存されますか？", "¿El generador de equipos es gratis? ¿Se guardan los nombres?"],
+            ["It is free and needs no sign-up or email. The list is processed only in this browser and is not sent to a server; a list you choose to save stays on this device. Note that a share link contains the names and the team result, so share it only when showing the roster is acceptable — the teams CSV is safer for posting the groups.", "무료이고 가입이나 이메일도 필요 없습니다. 명단은 이 브라우저에서만 처리되고 서버로 전송되지 않으며, 저장한 명단은 이 기기에만 남습니다. 다만 공유 링크에는 입력한 이름과 팀 결과가 포함되므로 명단을 보여 줘도 되는 경우에만 공유하세요. 조 편성 결과를 게시할 때는 팀 편성 CSV가 더 안전합니다.", "無料で、登録もメールアドレスも不要です。名簿はこのブラウザ内でのみ処理され、サーバーには送信されません。保存した名簿はこの端末にだけ残ります。ただし共有リンクには入力した名前とチーム結果が含まれるため、名簿を見せてよい場合にだけ共有してください。グループ編成の結果を掲示する場合はチーム表CSVの方が安全です。", "Es gratis y no requiere registro ni correo. La lista se procesa solo en este navegador y no se envía a ningún servidor; la lista que guardes queda en este dispositivo. Ten en cuenta que el enlace compartido contiene los nombres y el resultado de los equipos, así que compártelo solo cuando mostrar la lista sea aceptable; para publicar los grupos es más seguro el CSV de equipos."],
+          ],
+        ],
+      },
     ),
     P(
       "presentation-order",

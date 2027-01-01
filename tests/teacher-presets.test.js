@@ -72,6 +72,24 @@ test("cleaning duty landing has keyword title, focused desc and FAQ", () => {
   }
 });
 
+test("team generator landing has keyword title, focused desc and FAQ", () => {
+  const preset = bySlug.get("team-generator");
+  assert.equal(preset.title[1], "조 편성·팀 나누기 랜덤 프로그램");
+  assert.ok(preset.desc[1].includes("조 편성"));
+  assert.ok(preset.desc[1].includes("팀 나누기"));
+  assert.equal(preset.count, 24);
+  assert.equal(preset.guide.length, 4);
+  assert.ok(preset.guide[1].includes("동명이인"));
+  assert.ok(preset.guide[1].includes("출석번호"));
+  assert.equal(preset.faq.length, 5);
+  for (const [q, a] of preset.faq) {
+    assert.equal(q.length, 4);
+    assert.equal(a.length, 4);
+    assert.ok(q.every((x) => x.trim().length > 0));
+    assert.ok(a.every((x) => x.trim().length > 0));
+  }
+});
+
 test("teacher guides and batch hint explain same-name students by class number", () => {
   for (const slug of teacherSlugs) {
     assert.ok(bySlug.get(slug).guide[1].includes("동명이인"), slug);
