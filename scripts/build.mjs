@@ -58,13 +58,13 @@ function cards(lang, full = false, current = null) {
     bracket: ["8-team", "16-team", "round-robin", "7-player-league", "4-team", "32-team", "table-tennis", "badminton"],
   }[kind];
   const featured = featuredSlugs.map((slug) => presets[kind].find((p) => p.slug === slug)).filter(Boolean);
-  const t = translator(lang), items = full ? [...presets[kind].slice(-100), ...presets[kind].slice(0,-100)] : current ? related(presets[kind], current, 8) : featured;
+  const t = translator(lang), items = full ? [...featured, ...presets[kind].filter((p) => !featured.includes(p))] : current ? related(presets[kind], current, 8) : featured;
   const heading = !full && !current
     ? {en:"Popular starting points",ko:"많이 쓰는 대표 기능",ja:"人気の使い方",es:"Opciones populares"}[lang]
     : t("pick");
   const search = {en:"Search activities",ko:"콘텐츠 검색",ja:"コンテンツを検索",es:"Buscar actividades"}[lang];
   const more = {en:"Browse all activities",ko:"전체 콘텐츠 보기",ja:"すべてを見る",es:"Ver todas las actividades"}[lang];
-  return `<section class="subsection"><div class="section-title"><h2>${heading}</h2><span>${presets[kind].length}</span></div>${full ? `<label for="catalog-search">${search}</label><input type="search" id="catalog-search" class="catalog-search" autocomplete="off" aria-controls="catalog-grid"><p id="catalog-count" class="small" role="status">${items.length} / ${items.length}</p>` : ""}<div class="cards" ${full ? 'id="catalog-grid"' : ""}>${items.map((p, i) => `<a class="card" href="${local(lang, "tools/" + p.slug + "/")}"><span class="card-icon" aria-hidden="true">${["✳", "↗", "◷", "⌘", "⤢", "≋", "↻", "＋"][i % 8]}</span><h3>${e(L(p.title, lang))}</h3><p>${e(L(p.desc, lang))}</p></a>`).join("")}</div>${full ? "" : `<p><a class="button secondary" href="${local(lang,"explore/")}">${more} (${presets[kind].length}) →</a></p>`}</section>`;
+  return `<section class="subsection"><div class="section-title"><h2>${heading}</h2><span>${presets[kind].length}</span></div>${full ? `<label for="catalog-search">${search}</label><input type="search" id="catalog-search" class="catalog-search" autocomplete="off" aria-controls="catalog-grid" placeholder="${{en:"e.g. presentation order, seats, teams",ko:"예: 발표 순서, 자리 배치, 팀 나누기",ja:"例：発表順、席替え、チーム分け",es:"Ej.: orden de presentación, asientos, equipos"}[lang]}"><p id="catalog-count" class="small" role="status">${items.length} / ${items.length}</p><p id="catalog-empty" class="small" hidden>${{en:"No matches. Try a shorter word.",ko:"찾는 기능이 없어요. 짧은 단어로 다시 검색해 보세요.",ja:"見つかりません。短い言葉で検索してください。",es:"Sin resultados. Prueba con una palabra más corta."}[lang]}</p>` : ""}<div class="cards" ${full ? 'id="catalog-grid"' : ""}>${items.map((p, i) => `<a class="card" href="${local(lang, "tools/" + p.slug + "/")}"><span class="card-icon" aria-hidden="true">${["✳", "↗", "◷", "⌘", "⤢", "≋", "↻", "＋"][i % 8]}</span><h3>${e(L(p.title, lang))}</h3><p>${e(L(p.desc, lang))}</p></a>`).join("")}</div>${full ? "" : `<p><a class="button secondary" href="${local(lang,"explore/")}">${more} (${presets[kind].length}) →</a></p>`}</section>`;
 }
 function presetNotes(lang, p) {
   if (!p.guide && !p.faq) return "";
